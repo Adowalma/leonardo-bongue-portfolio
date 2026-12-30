@@ -88,82 +88,43 @@ const revealObserver = new IntersectionObserver(
 $$("[data-reveal], .contact-title").forEach((element) => revealObserver.observe(element));
 
 /* ==========================================================
-   HEADER: esconder ao descer, fólio vivo por secção
+   HEADER: linha de separação e nome da marca conforme a secção
 ========================================================== */
 
 const header = $(".site-header");
-const folioNumber = $("#folio-number");
-const folioTitle = $("#folio-title");
-let lastScrollY = window.scrollY;
 
-function updateHeader() {
-  const y = window.scrollY;
-  const menuOpen = document.body.classList.contains("menu-open");
+const heroPortrait = $(".hero-portrait");
 
-  header.classList.toggle("is-scrolled", y > 40);
-  header.classList.toggle("is-hidden", !menuOpen && y > lastScrollY && y > 400);
-  lastScrollY = y;
+// Cada letra do nome da marca é um <span>, para a troca entrar em cascata.
+function splitChars(element) {
+  const text = element.textContent;
+  element.textContent = "";
+  [...text].forEach((char, index) => {
+    const span = document.createElement("span");
+    span.className = "ch";
+    span.style.setProperty("--i", index);
+    span.textContent = char;
+    element.append(span);
+  });
 }
 
-const folioObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const { folio, title } = entry.target.dataset;
-      if (folioNumber.textContent === folio) return;
+splitChars($(".brand-cover"));
+splitChars($(".brand-name"));
 
-      folioTitle.classList.add("is-changing");
-      setTimeout(() => {
-        folioNumber.textContent = folio;
-        folioTitle.textContent = title;
-        folioTitle.classList.remove("is-changing");
-      }, 250);
-    });
-  },
-  { rootMargin: "-45% 0px -54% 0px" },
-);
+function updateHeader() {
+  header.classList.toggle("is-scrolled", window.scrollY > 10);
 
-$$("[data-folio]").forEach((section) => folioObserver.observe(section));
+  // "Bongue Celebrations" na hero; "Leonardo Bongue" assim que o retrato passa por baixo do header.
+  const passed = heroPortrait.getBoundingClientRect().bottom < header.offsetHeight;
+  header.classList.toggle("is-past-hero", passed);
+}
 
 /* ==========================================================
-   HERO: slideshow + timecode
+   HERO: entrada única
 ========================================================== */
 
 const hero = $(".hero");
-const slides = $$(".hero-slide");
-const slideLabel = $("#slide-label");
-const slideCount = $("#slide-count");
-let slideIndex = 0;
-
 requestAnimationFrame(() => hero.classList.add("is-in"));
-
-function showSlide(index) {
-  slides[slideIndex].classList.remove("is-active");
-  slideIndex = (index + slides.length) % slides.length;
-  slides[slideIndex].classList.add("is-active");
-  slideLabel.textContent = slides[slideIndex].dataset.label;
-  slideCount.textContent = `${pad(slideIndex + 1)} / ${pad(slides.length)}`;
-}
-
-if (!reduceMotion && slides.length > 1) {
-  setInterval(() => {
-    if (!document.hidden) showSlide(slideIndex + 1);
-  }, 5500);
-}
-
-const timecode = $("#timecode");
-const startTime = performance.now();
-
-if (!reduceMotion) {
-  setInterval(() => {
-    const elapsed = (performance.now() - startTime) / 1000;
-    const frames = Math.floor((elapsed % 1) * 25);
-    const seconds = Math.floor(elapsed) % 60;
-    const minutes = Math.floor(elapsed / 60) % 60;
-    const hours = Math.floor(elapsed / 3600);
-    timecode.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
-  }, 40);
-}
 
 /* ==========================================================
    SOBRE: palavras que acendem com o scroll
@@ -593,10 +554,9 @@ const mainNav = $("#main-navigation");
 
 function setMenu(open) {
   mainNav.classList.toggle("is-open", open);
-  document.body.classList.toggle("menu-open", open);
-  document.body.classList.toggle("is-locked", open);
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Fechar navegação" : "Abrir navegação");
+  menuToggle.textContent = open ? "Fechar" : "Menu";
 }
 
 menuToggle.addEventListener("click", () =>

@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
     rel="stylesheet">
 
-  <link rel="preload" as="image" href="assets/images/hero/hero-main.jpg">
+  <link rel="preload" as="image" href="assets/images/about/about-01.jpg">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -28,92 +28,87 @@
 
   <!-- HEADER -->
   <header class="site-header">
-    <a href="#inicio" class="brand" aria-label="Leonardo Bongue, início">
-      <span class="brand-mark" aria-hidden="true">LB</span>
-      <span class="brand-text">
-        <span>Leonardo Bongue</span>
-        <span>Photography</span>
-      </span>
+    <a href="#inicio" class="brand" aria-label="Leonardo Bongue Photography, início">
+      <span class="brand-state brand-cover" aria-hidden="true">Photography / Bongue Celebrations</span>
+      <span class="brand-state brand-name" aria-hidden="true">Leonardo Bongue / Photography</span>
     </a>
 
-    <div class="folio" aria-hidden="true">
-      <span class="folio-number"><span id="folio-number">00</span> / 07</span>
-      <span class="folio-title" id="folio-title">Início</span>
-    </div>
-
     <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
-      <a href="#sobre"><sup>01</sup>Sobre</a>
-      <a href="#servicos"><sup>03</sup>Serviços</a>
-      <a href="#trabalho"><sup>04</sup>Trabalho</a>
-      <a href="#processo"><sup>06</sup>Processo</a>
-      <a href="#contacto" class="nav-cta">Vamos conversar <span aria-hidden="true">↗</span></a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#trabalho">Portfólio</a>
+      <a href="#processo">Processo</a>
+      <a href="#contacto">Contacto</a>
     </nav>
 
     <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false"
-      aria-controls="main-navigation">
-      <span></span><span></span>
-    </button>
+      aria-controls="main-navigation">Menu</button>
   </header>
 
   <main id="conteudo">
     <!-- 00 · HERO -->
-    <section class="hero" id="inicio" data-folio="00" data-title="Início">
-      <div class="hero-media" aria-hidden="true">
-        <img class="hero-slide is-active" src="assets/images/hero/hero-main.jpg" alt="" data-label="Storymaker">
-        <img class="hero-slide" src="assets/images/hero/hero-02.jpg" alt="" data-label="Videomaker">
-        <img class="hero-slide" src="assets/images/hero/hero-03.jpg" alt="" data-label="Marcas & Eventos">
-      </div>
+    <section class="hero" id="inicio">
+      <div class="hero-intro">
+        <p class="eyebrow hero-roles">Videomaker · Storymaker · Social Media · Fotografia</p>
+        <h1 class="hero-name">Leonardo Bongue</h1>
 
-      <div class="viewfinder" aria-hidden="true">
-        <span class="vf-corner vf-tl"></span>
-        <span class="vf-corner vf-tr"></span>
-        <span class="vf-corner vf-bl"></span>
-        <span class="vf-corner vf-br"></span>
-        <span class="vf-rec"><i></i>REC <span id="timecode">00:00:00:00</span></span>
-        <span class="vf-meta"><span id="slide-label">Storymaker</span> · <span id="slide-count">01 / 03</span></span>
-        <span class="vf-cross"></span>
-      </div>
+        <div class="hero-row">
+          <div class="hero-col">
+            <p class="hero-tagline">Imagens com intenção. <em>Histórias que ficam.</em></p>
+            <p class="hero-desc">Criador visual com paixão por contar histórias através da imagem.</p>
+          </div>
 
-      <div class="hero-content">
-        <div class="hero-top">
-          <p class="eyebrow">Fotografia · Vídeo · Conteúdo visual</p>
-          <h1 class="hero-title">
-            <span class="line"><span>Imagens com intenção.</span></span>
-            <span class="line"><span><em>Histórias que ficam.</em></span></span>
-          </h1>
-        </div>
+          <figure class="hero-portrait">
+            <img src="assets/images/about/about-01.jpg" alt="Retrato de Leonardo Bongue" fetchpriority="high">
+            <figcaption>António Januário Bongue “Leonardo”</figcaption>
+          </figure>
 
-        <div class="hero-bottom">
-          <p class="hero-name" aria-hidden="true">
-            <span class="line"><span>Leonardo</span></span>
-            <span class="line"><span>Bongue<sup>LB</sup></span></span>
-          </p>
-
-          <div class="hero-aside">
-            <p>Criador visual com paixão por contar histórias através da imagem.</p>
-            <a href="#trabalho" class="pill pill-light">Ver trabalho <span aria-hidden="true">↓</span></a>
+          <div class="hero-col hero-col-end">
+            <div class="hero-actions">
+              <a href="#trabalho" class="pill pill-accent">Ver portfólio <span aria-hidden="true">↓</span></a>
+              <a href="#contacto" class="link-arrow">Vamos criar juntos? <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </div>
+
+      <ul class="hero-works" aria-label="Áreas do portfólio">
+        <li>
+          <a href="#trabalho" data-filter-link="portraits">
+            <span class="hero-work-img"><img src="assets/images/portraits/portrait-08.jpg" alt="Retrato profissional" loading="lazy"></span>
+            <span class="hero-work-cap">Retratos</span>
+            <span class="hero-work-sub">Presença, personalidade, luz.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#trabalho" data-filter-link="events">
+            <span class="hero-work-img"><img src="assets/images/events/event-03.jpg" alt="Orador em palco durante um evento"></span>
+            <span class="hero-work-cap">Eventos &amp; Celebrações</span>
+            <span class="hero-work-sub">Memórias contadas com sensibilidade.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#trabalho" data-filter-link="brands">
+            <span class="hero-work-img"><img src="assets/images/brands/brand-04.jpg" alt="Visita institucional de uma marca"></span>
+            <span class="hero-work-cap">Marcas &amp; Campanhas</span>
+            <span class="hero-work-sub">Uma imagem coerente em cada ponto de contacto.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#trabalho" data-filter-link="behind-scenes">
+            <span class="hero-work-img"><img src="assets/images/behind-scenes/behind-scenes-01.jpg" alt="Bastidores: preparação da iluminação"></span>
+            <span class="hero-work-cap">Bastidores</span>
+            <span class="hero-work-sub">O cuidado também vive fora do enquadramento.</span>
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Videomaker</span><i>✦</i><span>Storymaker</span><i>✦</i><span>Social Media</span><i>✦</i><span>Fotografia</span><i>✦</i>
-        <span>Videomaker</span><i>✦</i><span>Storymaker</span><i>✦</i><span>Social Media</span><i>✦</i><span>Fotografia</span><i>✦</i>
-      </div>
-    </div>
-
     <!-- 01 · SOBRE -->
-    <section class="about section" id="sobre" data-folio="01" data-title="Sobre">
+    <section class="about section" id="sobre">
       <div class="about-media">
         <figure class="about-main" data-reveal>
-          <img src="assets/images/about/about-01.jpg" alt="Retrato de Leonardo Bongue" loading="lazy" data-parallax="0.06">
-          <figcaption>LB — Retrato</figcaption>
-        </figure>
-        <figure class="about-small" data-reveal>
-          <img src="assets/images/about/about-03.jpg" alt="" loading="lazy">
+          <img src="assets/images/about/about-03.jpg" alt="Leonardo Bongue" loading="lazy" data-parallax="0.06">
         </figure>
       </div>
 
@@ -144,7 +139,7 @@
     </section>
 
     <!-- 02 · ABORDAGEM -->
-    <section class="approach section" id="abordagem" data-folio="02" data-title="Abordagem">
+    <section class="approach section" id="abordagem">
       <p class="section-label" data-reveal><span>02</span> Abordagem</p>
 
       <h2 class="approach-title" data-reveal>
@@ -171,7 +166,7 @@
     </section>
 
     <!-- 03 · SERVIÇOS -->
-    <section class="services section" id="servicos" data-folio="03" data-title="Serviços">
+    <section class="services section" id="servicos">
       <div class="section-head">
         <p class="section-label" data-reveal><span>03</span> O que posso criar contigo</p>
         <h2 class="section-title" data-reveal>Serviços<em>.</em></h2>
@@ -225,7 +220,7 @@
     </section>
 
     <!-- 04 · TRABALHO -->
-    <section class="work section" id="trabalho" data-folio="04" data-title="Trabalho">
+    <section class="work section" id="trabalho">
       <div class="section-head work-head">
         <div>
           <p class="section-label" data-reveal><span>04</span> Uma seleção do meu trabalho</p>
@@ -258,7 +253,7 @@
     </section>
 
     <!-- 05 · BASTIDORES -->
-    <section class="bts" id="bastidores" data-folio="05" data-title="Bastidores">
+    <section class="bts" id="bastidores">
       <div class="bts-sticky">
         <div class="bts-track">
           <div class="bts-intro">
@@ -298,7 +293,7 @@
     </section>
 
     <!-- 06 · PROCESSO -->
-    <section class="process section" id="processo" data-folio="06" data-title="Processo">
+    <section class="process section" id="processo">
       <div class="process-head">
         <p class="section-label" data-reveal><span>06</span> Do primeiro contacto à entrega</p>
         <h2 class="section-title" data-reveal>Como<br>trabalhamos<em>.</em></h2>
@@ -348,7 +343,7 @@
     </section>
 
     <!-- 07 · CONTACTO -->
-    <section class="contact section" id="contacto" data-folio="07" data-title="Contacto">
+    <section class="contact section" id="contacto">
       <p class="section-label" data-reveal><span>07</span> Novos projetos · Novas histórias</p>
 
       <h2 class="contact-title">
