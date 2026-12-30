@@ -4,11 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171715">
 
   <meta name="description"
     content="Leonardo Bongue — Fotografia, vídeo e conteúdos visuais. Imagens com intenção. Histórias que ficam.">
 
   <title>Leonardo Bongue — Photography</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -16,142 +23,311 @@
 
 <body>
   <header class="site-header">
-    <a href="#inicio" class="brand">
-      LEONARDO BONGUE
-      <span>PHOTOGRAPHY</span>
+    <a href="#inicio" class="brand" aria-label="Leonardo Bongue, início">
+      <span class="brand-name">LEONARDO BONGUE</span>
+      <span class="brand-subtitle">PHOTOGRAPHY</span>
     </a>
 
-    <nav class="main-nav" aria-label="Navegação principal">
+    <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="main-navigation">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
       <a href="#portfolio">Portfólio</a>
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
       <a href="#contacto">Contacto</a>
     </nav>
 
-    <a href="#contacto" class="header-cta">Vamos conversar</a>
+    <a href="#contacto" class="header-cta">Vamos conversar <span>↗</span></a>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-content">
-        <p class="eyebrow">LEONARDO BONGUE / PHOTOGRAPHY</p>
+      <div class="hero-copy">
+        <p class="eyebrow">FOTOGRAFIA · VÍDEO · CONTEÚDO VISUAL</p>
 
         <h1>
           Imagens com intenção.
           <span>Histórias que ficam.</span>
         </h1>
 
-        <p class="hero-description">
-          Criador visual com paixão por contar histórias
-          através da imagem.
-        </p>
+        <div class="hero-bottom">
+          <p>
+            Criador visual com paixão por contar histórias
+            através da imagem.
+          </p>
 
-        <a href="#portfolio" class="button">
-          Explorar portfólio
-        </a>
+          <a href="#portfolio" class="text-link">
+            Explorar trabalhos <span>↓</span>
+          </a>
+        </div>
       </div>
 
-      <div class="hero-image">
-        <img src="assets/images/hero/hero-main.jpg" alt="Trabalho fotográfico de Leonardo Bongue">
+      <div class="hero-visual">
+        <img src="assets/images/hero/hero-main.jpg" alt="Registo fotográfico de uma produção visual"
+          fetchpriority="high">
+        <span class="image-index">01 / VISUAL STORIES</span>
       </div>
     </section>
 
     <section class="portfolio section" id="portfolio">
       <div class="section-heading">
-        <p class="eyebrow">TRABALHOS SELECCIONADOS</p>
-        <h2>Histórias através da imagem.</h2>
+        <div>
+          <p class="eyebrow">UMA SELECÇÃO DO MEU TRABALHO</p>
+          <h2>Histórias através da imagem<span>.</span></h2>
+        </div>
+
+        <p class="section-intro">
+          Pessoas, momentos e marcas. Cada imagem guarda
+          uma perspectiva e uma história.
+        </p>
       </div>
 
       <div class="portfolio-grid">
-        <!-- Fotografias serão inseridas após a extracção -->
+        <figure class="portfolio-item portfolio-large">
+          <img src="assets/images/events/event-09.jpg" alt="Registo de um evento" loading="lazy">
+          <figcaption>
+            <span>Eventos & Celebrações</span>
+            <span>01</span>
+          </figcaption>
+        </figure>
+
+        <figure class="portfolio-item portfolio-tall">
+          <img src="assets/images/portraits/portrait-02.jpg" alt="Retrato profissional" loading="lazy">
+          <figcaption>
+            <span>Retratos</span>
+            <span>02</span>
+          </figcaption>
+        </figure>
+
+        <figure class="portfolio-item">
+          <img src="assets/images/brands/brand-04.jpg" alt="Trabalho visual com uma equipa" loading="lazy">
+          <figcaption>
+            <span>Marcas & Campanhas</span>
+            <span>03</span>
+          </figcaption>
+        </figure>
+
+        <figure class="portfolio-item portfolio-wide">
+          <img src="assets/images/events/event-15.jpg" alt="Cobertura de evento" loading="lazy">
+          <figcaption>
+            <span>Eventos & Celebrações</span>
+            <span>04</span>
+          </figcaption>
+        </figure>
+
+        <figure class="portfolio-item">
+          <img src="assets/images/portraits/portrait-08.jpg" alt="Retrato" loading="lazy">
+          <figcaption>
+            <span>Retratos</span>
+            <span>05</span>
+          </figcaption>
+        </figure>
+
+        <figure class="portfolio-item portfolio-tall">
+          <img src="assets/images/brands/brand-06.jpg" alt="Trabalho de fotografia de marca" loading="lazy">
+          <figcaption>
+            <span>Marcas & Campanhas</span>
+            <span>06</span>
+          </figcaption>
+        </figure>
+
+        <figure class="portfolio-item">
+          <img src="assets/images/events/event-05.jpg" alt="Momento de um evento" loading="lazy">
+          <figcaption>
+            <span>Eventos & Celebrações</span>
+            <span>07</span>
+          </figcaption>
+        </figure>
+
+        <figure class="portfolio-item">
+          <img src="assets/images/portraits/portrait-12.jpg" alt="Retrato profissional" loading="lazy">
+          <figcaption>
+            <span>Retratos</span>
+            <span>08</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="about section" id="sobre">
-      <div class="about-content">
-        <p class="eyebrow">SOBRE MIM</p>
-        <h2>Mais do que registar momentos, contar histórias.</h2>
-
-        <p>
-          Trabalho entre fotografia, vídeo e criação de conteúdos
-          para redes sociais, desenvolvendo narrativas visuais
-          cuidadas, humanas e memoráveis.
-        </p>
+      <div class="about-image">
+        <img src="assets/images/about/about-01.jpg" alt="Leonardo Bongue" loading="lazy">
+        <span class="image-index">LEONARDO BONGUE</span>
       </div>
 
-      <div class="about-image">
-        <!-- Fotografia de apresentação -->
+      <div class="about-copy">
+        <p class="eyebrow">POR TRÁS DA CÂMARA</p>
+
+        <h2>Olhar atento. Histórias com significado.</h2>
+
+        <p>
+          Sou Leonardo Bongue, criador visual com paixão por
+          contar histórias através da imagem.
+        </p>
+
+        <p>
+          Trabalho entre fotografia, vídeo e conteúdos para
+          redes sociais, criando narrativas visuais cuidadas,
+          humanas e memoráveis.
+        </p>
+
+        <a href="#contacto" class="text-link">
+          Vamos trabalhar juntos <span>↗</span>
+        </a>
       </div>
     </section>
 
     <section class="services section" id="servicos">
       <div class="section-heading">
-        <p class="eyebrow">O QUE FAÇO</p>
-        <h2>Serviços</h2>
+        <div>
+          <p class="eyebrow">O QUE POSSO CRIAR CONTIGO</p>
+          <h2>Serviços<span>.</span></h2>
+        </div>
+
+        <p class="section-intro">
+          Soluções visuais pensadas de acordo com cada
+          projecto, objectivo e história.
+        </p>
       </div>
 
       <div class="services-list">
         <article class="service">
-          <span>01</span>
-          <h3>Videomaker</h3>
-          <p>Vídeos promocionais, institucionais e de eventos.</p>
+          <span class="service-number">01</span>
+          <div>
+            <h3>Videomaker</h3>
+            <p>
+              Vídeos promocionais, institucionais e de eventos,
+              do conceito à edição.
+            </p>
+          </div>
+          <span class="service-arrow">↗</span>
         </article>
 
         <article class="service">
-          <span>02</span>
-          <h3>Storymaker</h3>
-          <p>Cobertura dinâmica de bastidores, eventos e experiências.</p>
+          <span class="service-number">02</span>
+          <div>
+            <h3>Storymaker</h3>
+            <p>
+              Cobertura dinâmica de stories, bastidores,
+              eventos, lançamentos e experiências.
+            </p>
+          </div>
+          <span class="service-arrow">↗</span>
         </article>
 
         <article class="service">
-          <span>03</span>
-          <h3>Social Media</h3>
-          <p>Conteúdos visuais consistentes para redes sociais.</p>
+          <span class="service-number">03</span>
+          <div>
+            <h3>Social Media</h3>
+            <p>
+              Conteúdos visuais consistentes para
+              comunicar marcas nas redes sociais.
+            </p>
+          </div>
+          <span class="service-arrow">↗</span>
         </article>
 
         <article class="service">
-          <span>04</span>
-          <h3>Fotografia</h3>
-          <p>Retratos, marcas, eventos e celebrações.</p>
+          <span class="service-number">04</span>
+          <div>
+            <h3>Fotografia</h3>
+            <p>
+              Retratos, fotografia de marca, eventos
+              e celebrações.
+            </p>
+          </div>
+          <span class="service-arrow">↗</span>
         </article>
       </div>
     </section>
 
     <section class="process section">
       <div class="section-heading">
-        <p class="eyebrow">COMO TRABALHO</p>
-        <h2>Da ideia à entrega.</h2>
+        <div>
+          <p class="eyebrow">DO PRIMEIRO CONTACTO À ENTREGA</p>
+          <h2>Como acontece<span>.</span></h2>
+        </div>
       </div>
 
-      <div class="process-list">
-        <p>01 — Conversa inicial</p>
-        <p>02 — Proposta</p>
-        <p>03 — Produção</p>
-        <p>04 — Edição</p>
-        <p>05 — Entrega</p>
+      <div class="process-grid">
+        <article>
+          <span>01</span>
+          <h3>Conversa inicial</h3>
+          <p>Conhecer a ideia, as necessidades e os objectivos.</p>
+        </article>
+
+        <article>
+          <span>02</span>
+          <h3>Proposta</h3>
+          <p>Definir a abordagem e os detalhes do projecto.</p>
+        </article>
+
+        <article>
+          <span>03</span>
+          <h3>Produção</h3>
+          <p>Dar vida à ideia através da imagem.</p>
+        </article>
+
+        <article>
+          <span>04</span>
+          <h3>Edição</h3>
+          <p>Trabalhar cada detalhe e construir a narrativa.</p>
+        </article>
+
+        <article>
+          <span>05</span>
+          <h3>Entrega</h3>
+          <p>Partilhar o resultado final do projecto.</p>
+        </article>
       </div>
     </section>
 
     <section class="contact section" id="contacto">
-      <p class="eyebrow">NOVOS PROJECTOS</p>
-      <h2>Vamos criar juntos?</h2>
-      <p>Agenda aberta para novos projectos.</p>
+      <p class="eyebrow">NOVOS PROJECTOS · NOVAS HISTÓRIAS</p>
 
-      <a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer" class="button">
-        Falar pelo WhatsApp
+      <h2>Vamos criar<br><span>juntos?</span></h2>
+
+      <p class="contact-description">
+        Agenda aberta para novos projectos.
+        Fala comigo para partilharmos ideias, disponibilidade
+        e próximos passos.
+      </p>
+
+      <a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer" class="contact-button">
+        Falar pelo WhatsApp <span>↗</span>
       </a>
 
       <div class="contact-details">
-        <p>Instagram: Leonardo Bongue</p>
-        <p>Contacto: 928353488</p>
-        <p>WhatsApp: 955002672</p>
+        <div>
+          <span>INSTAGRAM</span>
+          <p>Leonardo Bongue</p>
+        </div>
+
+        <div>
+          <span>CONTACTO</span>
+          <p>928 353 488</p>
+        </div>
+
+        <div>
+          <span>WHATSAPP</span>
+          <p>955 002 672</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>LEONARDO BONGUE / PHOTOGRAPHY</p>
+    <a href="#inicio" class="brand">
+      <span class="brand-name">LEONARDO BONGUE</span>
+      <span class="brand-subtitle">PHOTOGRAPHY</span>
+    </a>
+
     <p>Imagens com intenção. Histórias que ficam.</p>
+
+    <a href="#inicio" class="back-to-top">VOLTAR AO TOPO ↑</a>
   </footer>
 </body>
 
