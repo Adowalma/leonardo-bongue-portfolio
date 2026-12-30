@@ -1,362 +1,640 @@
-/* ========================================
-   PORTFOLIO DATA
-======================================== */
+/* ==========================================================
+   LEONARDO BONGUE — PHOTOGRAPHY
+========================================================== */
 
-const portfolioCategories = {
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const pad = (value) => String(value).padStart(2, "0");
+
+/* ==========================================================
+   DADOS DO PORTFÓLIO
+========================================================== */
+
+const categories = {
   portraits: {
     label: "Retratos",
     prefix: "portrait",
-    folder: "portraits",
     total: 17,
+    chapter: "Retratos que revelam presença, carácter e identidade.",
   },
   events: {
     label: "Eventos & Celebrações",
     prefix: "event",
-    folder: "events",
     total: 23,
+    chapter: "Registos que preservam a atmosfera de cada instante.",
   },
   brands: {
     label: "Marcas & Campanhas",
     prefix: "brand",
-    folder: "brands",
     total: 9,
+    chapter: "Uma imagem coerente em cada ponto de contacto.",
   },
   "behind-scenes": {
     label: "Bastidores",
     prefix: "behind-scenes",
-    folder: "behind-scenes",
     total: 5,
+    chapter: "O processo também conta uma história.",
   },
 };
 
-function createPortfolioItems() {
-  const groups = Object.entries(portfolioCategories).map(
-    ([category, config]) => {
-      return Array.from({ length: config.total }, (_, index) => {
-        const number = String(index + 1).padStart(2, "0");
+const ALL_CHAPTER =
+  "Pessoas, marcas e momentos. Cada imagem guarda uma perspectiva e uma história.";
 
-        return {
-          category,
-          categoryLabel: config.label,
-          src: `assets/images/${config.folder}/${config.prefix}-${number}.jpg`,
-          alt: `${config.label} — trabalho de Leonardo Bongue`,
-          number,
-        };
-      });
-    },
+function buildItems() {
+  const groups = Object.entries(categories).map(([key, config]) =>
+    Array.from({ length: config.total }, (_, index) => {
+      const number = pad(index + 1);
+      return {
+        category: key,
+        label: config.label,
+        number,
+        src: `assets/images/${key}/${config.prefix}-${number}.jpg`,
+        alt: `${config.label} ${number} — fotografia de Leonardo Bongue`,
+      };
+    }),
   );
 
-  // Intercala as categorias na galeria geral.
+  // Intercala as categorias na vista "Todos".
   const items = [];
-  const maxLength = Math.max(...groups.map((group) => group.length));
+  const longest = Math.max(...groups.map((group) => group.length));
 
-  for (let index = 0; index < maxLength; index++) {
-    groups.forEach((group) => {
-      if (group[index]) {
-        items.push(group[index]);
-      }
-    });
+  for (let i = 0; i < longest; i++) {
+    groups.forEach((group) => group[i] && items.push(group[i]));
   }
 
   return items;
 }
 
-const portfolioItems = createPortfolioItems();
+const allItems = buildItems();
 
-/* ========================================
-   PORTFOLIO ELEMENTS
-======================================== */
+/* ==========================================================
+   REVELAÇÃO NO SCROLL
+========================================================== */
 
-const portfolioGrid = document.querySelector("#portfolio-grid");
-const filterButtons = document.querySelectorAll(".filter-button");
-const loadMoreButton = document.querySelector("#load-more");
-const portfolioMore = document.querySelector(".portfolio-more");
-const portfolioCount = document.querySelector(".portfolio-count");
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      revealObserver.unobserve(entry.target);
+    });
+  },
+  { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+);
 
-const INITIAL_ITEMS = 12;
-const ITEMS_PER_PAGE = 9;
+$$("[data-reveal], .contact-title").forEach((element) => revealObserver.observe(element));
 
-let activeFilter = "all";
-let visibleItems = INITIAL_ITEMS;
-let filteredItems = [...portfolioItems];
+/* ==========================================================
+   HEADER: esconder ao descer, fólio vivo por secção
+========================================================== */
 
-/* ========================================
-   PORTFOLIO RENDERING
-======================================== */
+const header = $(".site-header");
+const folioNumber = $("#folio-number");
+const folioTitle = $("#folio-title");
+let lastScrollY = window.scrollY;
 
-function createPortfolioCard(item, index) {
-  const figure = document.createElement("figure");
-  figure.className = "portfolio-item";
+function updateHeader() {
+  const y = window.scrollY;
+  const menuOpen = document.body.classList.contains("menu-open");
 
-  // Variação visual da grelha.
-  const layoutClasses = ["", "is-tall", "", "is-wide", "", "is-tall", "", ""];
-  const layoutClass = layoutClasses[index % layoutClasses.length];
+  header.classList.toggle("is-scrolled", y > 40);
+  header.classList.toggle("is-hidden", !menuOpen && y > lastScrollY && y > 400);
+  lastScrollY = y;
+}
 
-  if (layoutClass) {
-    figure.classList.add(layoutClass);
+const folioObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const { folio, title } = entry.target.dataset;
+      if (folioNumber.textContent === folio) return;
+
+      folioTitle.classList.add("is-changing");
+      setTimeout(() => {
+        folioNumber.textContent = folio;
+        folioTitle.textContent = title;
+        folioTitle.classList.remove("is-changing");
+      }, 250);
+    });
+  },
+  { rootMargin: "-45% 0px -54% 0px" },
+);
+
+$$("[data-folio]").forEach((section) => folioObserver.observe(section));
+
+/* ==========================================================
+   HERO: slideshow + timecode
+========================================================== */
+
+const hero = $(".hero");
+const slides = $$(".hero-slide");
+const slideLabel = $("#slide-label");
+const slideCount = $("#slide-count");
+let slideIndex = 0;
+
+requestAnimationFrame(() => hero.classList.add("is-in"));
+
+function showSlide(index) {
+  slides[slideIndex].classList.remove("is-active");
+  slideIndex = (index + slides.length) % slides.length;
+  slides[slideIndex].classList.add("is-active");
+  slideLabel.textContent = slides[slideIndex].dataset.label;
+  slideCount.textContent = `${pad(slideIndex + 1)} / ${pad(slides.length)}`;
+}
+
+if (!reduceMotion && slides.length > 1) {
+  setInterval(() => {
+    if (!document.hidden) showSlide(slideIndex + 1);
+  }, 5500);
+}
+
+const timecode = $("#timecode");
+const startTime = performance.now();
+
+if (!reduceMotion) {
+  setInterval(() => {
+    const elapsed = (performance.now() - startTime) / 1000;
+    const frames = Math.floor((elapsed % 1) * 25);
+    const seconds = Math.floor(elapsed) % 60;
+    const minutes = Math.floor(elapsed / 60) % 60;
+    const hours = Math.floor(elapsed / 3600);
+    timecode.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
+  }, 40);
+}
+
+/* ==========================================================
+   SOBRE: palavras que acendem com o scroll
+========================================================== */
+
+const statement = $("[data-words]");
+const accentWords = ["cuidadas,", "humanas", "memoráveis."];
+let words = [];
+
+if (statement) {
+  const text = statement.textContent.trim().split(/\s+/);
+  statement.innerHTML = text
+    .map((word) => {
+      const accent = accentWords.includes(word) ? " is-accent" : "";
+      return `<span class="word${accent}">${word}</span>`;
+    })
+    .join(" ");
+  words = $$(".word", statement);
+}
+
+function updateWords() {
+  if (!words.length) return;
+  const rect = statement.getBoundingClientRect();
+  const viewport = window.innerHeight;
+  const progress = clamp((viewport * 0.85 - rect.top) / (viewport * 0.5 + rect.height), 0, 1);
+  const lit = reduceMotion ? words.length : Math.round(progress * words.length);
+  words.forEach((word, index) => word.classList.toggle("is-lit", index < lit));
+}
+
+/* ==========================================================
+   PARALLAX LEVE
+========================================================== */
+
+const parallaxItems = $$("[data-parallax]");
+
+function updateParallax() {
+  if (reduceMotion) return;
+  const viewport = window.innerHeight;
+  parallaxItems.forEach((item) => {
+    const rect = item.parentElement.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > viewport) return;
+    const offset = (rect.top + rect.height / 2 - viewport / 2) * Number(item.dataset.parallax);
+    item.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+  });
+}
+
+/* ==========================================================
+   SERVIÇOS: pré-visualização que segue o cursor
+========================================================== */
+
+const preview = $(".service-preview");
+const previewImages = preview ? $$("img", preview) : [];
+const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+const previewPos = { x: pointer.x, y: pointer.y };
+const cursorPos = { x: pointer.x, y: pointer.y };
+
+window.addEventListener("pointermove", (event) => {
+  pointer.x = event.clientX;
+  pointer.y = event.clientY;
+});
+
+if (finePointer && preview) {
+  $$(".service a").forEach((link) => {
+    link.addEventListener("pointerenter", () => {
+      previewImages.forEach((image, index) =>
+        image.classList.toggle("is-active", index === Number(link.dataset.preview)),
+      );
+      preview.classList.add("is-visible");
+    });
+    link.addEventListener("pointerleave", () => preview.classList.remove("is-visible"));
+  });
+}
+
+// Os serviços levam ao portfólio já filtrado.
+$$("[data-filter-link]").forEach((link) => {
+  link.addEventListener("click", () => setFilter(link.dataset.filterLink));
+});
+
+/* ==========================================================
+   CURSOR PERSONALIZADO
+========================================================== */
+
+const cursor = $(".cursor");
+
+if (finePointer) {
+  document.addEventListener("pointerover", (event) => {
+    cursor.classList.add("is-active");
+    cursor.classList.toggle("is-view", Boolean(event.target.closest(".shot")));
+  });
+  document.documentElement.addEventListener("pointerleave", () => cursor.classList.remove("is-active"));
+}
+
+function animatePointerFollowers() {
+  cursorPos.x += (pointer.x - cursorPos.x) * 0.35;
+  cursorPos.y += (pointer.y - cursorPos.y) * 0.35;
+  previewPos.x += (pointer.x - previewPos.x) * 0.12;
+  previewPos.y += (pointer.y - previewPos.y) * 0.12;
+
+  if (finePointer) {
+    cursor.style.transform = `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)`;
+    if (preview) {
+      const tilt = clamp((pointer.x - previewPos.x) * 0.08, -8, 8);
+      preview.style.transform = `translate3d(${previewPos.x}px, ${previewPos.y}px, 0) translate(-50%, -50%) rotate(${tilt}deg)`;
+    }
   }
 
-  const image = document.createElement("img");
-  image.src = item.src;
-  image.alt = item.alt;
-  image.loading = "lazy";
-  image.decoding = "async";
+  requestAnimationFrame(animatePointerFollowers);
+}
 
-  const caption = document.createElement("figcaption");
+if (finePointer) requestAnimationFrame(animatePointerFollowers);
 
-  const category = document.createElement("span");
-  category.textContent = item.categoryLabel;
+/* ==========================================================
+   TRABALHO: filtros, masonry, carregar mais
+========================================================== */
 
-  const number = document.createElement("span");
-  number.textContent = item.number;
+const gallery = $("#gallery");
+const filterButtons = $$(".filter");
+const filterIndicator = $(".filter-indicator");
+const loadMore = $("#load-more");
+const workMore = $(".work-more");
+const workCount = $("#work-count");
+const workChapter = $("#work-chapter");
 
-  caption.append(category, number);
-  figure.append(image, caption);
+const INITIAL = 12;
+const STEP = 12;
 
+let activeFilter = "all";
+let visible = INITIAL;
+let filtered = [...allItems];
+
+const shotObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      shotObserver.unobserve(entry.target);
+    });
+  },
+  { rootMargin: "0px 0px -5% 0px" },
+);
+
+// Contagens nos filtros
+filterButtons.forEach((button) => {
+  const key = button.dataset.filter;
+  const total = key === "all" ? allItems.length : categories[key].total;
+  $("sup", button).textContent = pad(total);
+});
+
+function createShot(item, index) {
+  const figure = document.createElement("figure");
+  figure.className = "shot";
+  figure.tabIndex = 0;
   figure.setAttribute("role", "button");
-  figure.setAttribute("tabindex", "0");
-  figure.setAttribute("aria-label", `Ver imagem: ${item.categoryLabel}`);
+  figure.setAttribute("aria-label", `Ampliar: ${item.label} ${item.number}`);
+  figure.style.transitionDelay = `${(index % 4) * 70}ms`;
 
-  figure.addEventListener("click", () => {
-    openLightbox(item);
-  });
+  figure.innerHTML = `
+    <img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async">
+    <figcaption><span>${item.label}</span><span>${item.number}</span></figcaption>
+  `;
 
+  const open = () => openLightbox(filtered.indexOf(item));
+  figure.addEventListener("click", open);
   figure.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      openLightbox(item);
+      open();
     }
   });
 
-  image.addEventListener("error", () => {
+  $("img", figure).addEventListener("error", () => {
+    filtered = filtered.filter((entry) => entry !== item);
     figure.remove();
-    updatePortfolioCount();
+    updateCount();
   });
 
+  shotObserver.observe(figure);
   return figure;
 }
 
-function renderPortfolio() {
-  portfolioGrid.innerHTML = "";
-
-  const itemsToShow = filteredItems.slice(0, visibleItems);
-
-  itemsToShow.forEach((item, index) => {
-    portfolioGrid.appendChild(createPortfolioCard(item, index));
-  });
-
-  updatePortfolioCount();
-
-  const hasMoreItems = visibleItems < filteredItems.length;
-  portfolioMore.hidden = !hasMoreItems;
+function appendShots(from, to) {
+  const fragment = document.createDocumentFragment();
+  filtered.slice(from, to).forEach((item, index) => fragment.append(createShot(item, index)));
+  gallery.append(fragment);
+  updateCount();
 }
 
-function updatePortfolioCount() {
-  const shown = portfolioGrid.querySelectorAll(".portfolio-item").length;
-  portfolioCount.textContent = `${shown} de ${filteredItems.length} trabalhos`;
+function updateCount() {
+  const shown = Math.min(visible, filtered.length);
+  workCount.textContent = `${pad(shown)} / ${pad(filtered.length)} trabalhos`;
+  workMore.hidden = visible >= filtered.length;
 }
 
-/* ========================================
-   FILTERS
-======================================== */
+function moveIndicator() {
+  const active = filterButtons.find((button) => button.dataset.filter === activeFilter);
+  if (!active || !filterIndicator) return;
+  filterIndicator.style.width = `${active.offsetWidth}px`;
+  filterIndicator.style.transform = `translateX(${active.offsetLeft}px)`;
+}
 
-function setActiveFilter(category) {
-  activeFilter = category;
-  visibleItems = INITIAL_ITEMS;
+function setFilter(key) {
+  if (!categories[key] && key !== "all") return;
 
-  filteredItems =
-    category === "all"
-      ? [...portfolioItems]
-      : portfolioItems.filter((item) => item.category === category);
+  activeFilter = key;
+  visible = INITIAL;
+  filtered = key === "all" ? [...allItems] : allItems.filter((item) => item.category === key);
 
   filterButtons.forEach((button) => {
-    const isActive = button.dataset.filter === category;
-
+    const isActive = button.dataset.filter === key;
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
+  moveIndicator();
 
-  renderPortfolio();
+  gallery.classList.add("is-changing");
+  workChapter.classList.add("is-changing");
+
+  setTimeout(
+    () => {
+      gallery.innerHTML = "";
+      appendShots(0, visible);
+      workChapter.textContent = key === "all" ? ALL_CHAPTER : categories[key].chapter;
+      gallery.classList.remove("is-changing");
+      workChapter.classList.remove("is-changing");
+    },
+    reduceMotion ? 0 : 300,
+  );
 }
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    setActiveFilter(button.dataset.filter);
-  });
+filterButtons.forEach((button) =>
+  button.addEventListener("click", () => setFilter(button.dataset.filter)),
+);
+
+loadMore.addEventListener("click", () => {
+  const from = visible;
+  visible += STEP;
+  appendShots(from, visible);
 });
 
-/* ========================================
-   LOAD MORE
-======================================== */
+appendShots(0, visible);
+moveIndicator();
+document.fonts?.ready.then(moveIndicator);
 
-loadMoreButton.addEventListener("click", () => {
-  visibleItems += ITEMS_PER_PAGE;
-  renderPortfolio();
-});
-
-/* ========================================
+/* ==========================================================
    LIGHTBOX
-======================================== */
+========================================================== */
 
-const lightbox = document.querySelector("#lightbox");
-const lightboxImage = document.querySelector("#lightbox-image");
-const lightboxCategory = document.querySelector("#lightbox-category");
-const lightboxCounter = document.querySelector("#lightbox-counter");
+const lightbox = $("#lightbox");
+const lightboxImage = $("#lightbox-image");
+const lightboxCategory = $("#lightbox-category");
+const lightboxCounter = $("#lightbox-counter");
+const lightboxClose = $(".lightbox-close");
+let lightboxIndex = 0;
+let lastFocus = null;
 
-const lightboxClose = document.querySelector(".lightbox-close");
-const lightboxPrev = document.querySelector(".lightbox-prev");
-const lightboxNext = document.querySelector(".lightbox-next");
+function renderLightbox() {
+  const item = filtered[lightboxIndex];
+  if (!item) return;
 
-let currentLightboxIndex = 0;
-let lastFocusedElement = null;
+  lightboxImage.classList.add("is-loading");
+  const loader = new Image();
+  loader.onload = loader.onerror = () => {
+    lightboxImage.src = item.src;
+    lightboxImage.alt = item.alt;
+    lightboxImage.classList.remove("is-loading");
+  };
+  loader.src = item.src;
 
-function getLightboxItems() {
-  return filteredItems;
+  lightboxCategory.textContent = item.label;
+  lightboxCounter.textContent = `${pad(lightboxIndex + 1)} / ${pad(filtered.length)}`;
+
+  // Pré-carrega as vizinhas
+  [1, -1].forEach((step) => {
+    const next = filtered[(lightboxIndex + step + filtered.length) % filtered.length];
+    if (next) new Image().src = next.src;
+  });
 }
 
-function openLightbox(item) {
-  const items = getLightboxItems();
+function openLightbox(index) {
+  if (index < 0) return;
+  lightboxIndex = index;
+  lastFocus = document.activeElement;
 
-  currentLightboxIndex = items.indexOf(item);
-
-  if (currentLightboxIndex === -1) return;
-
-  lastFocusedElement = document.activeElement;
-
-  lightbox.classList.add("is-open");
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.classList.add("lightbox-open");
-
-  updateLightbox();
-
+  lightbox.hidden = false;
+  document.body.classList.add("is-locked");
+  requestAnimationFrame(() => lightbox.classList.add("is-open"));
+  renderLightbox();
   lightboxClose.focus();
 }
 
 function closeLightbox() {
   lightbox.classList.remove("is-open");
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("lightbox-open");
-
-  if (lastFocusedElement) {
-    lastFocusedElement.focus();
-  }
+  document.body.classList.remove("is-locked");
+  setTimeout(() => (lightbox.hidden = true), reduceMotion ? 0 : 400);
+  lastFocus?.focus();
 }
 
-function updateLightbox() {
-  const items = getLightboxItems();
-  const item = items[currentLightboxIndex];
-
-  if (!item) return;
-
-  lightboxImage.src = item.src;
-  lightboxImage.alt = item.alt;
-
-  lightboxCategory.textContent = item.categoryLabel;
-  lightboxCounter.textContent = `${String(currentLightboxIndex + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
-}
-
-function showPreviousImage() {
-  const items = getLightboxItems();
-
-  currentLightboxIndex =
-    (currentLightboxIndex - 1 + items.length) % items.length;
-
-  updateLightbox();
-}
-
-function showNextImage() {
-  const items = getLightboxItems();
-
-  currentLightboxIndex = (currentLightboxIndex + 1) % items.length;
-
-  updateLightbox();
+function stepLightbox(step) {
+  lightboxIndex = (lightboxIndex + step + filtered.length) % filtered.length;
+  renderLightbox();
 }
 
 lightboxClose.addEventListener("click", closeLightbox);
-lightboxPrev.addEventListener("click", showPreviousImage);
-lightboxNext.addEventListener("click", showNextImage);
+$(".lightbox-prev").addEventListener("click", () => stepLightbox(-1));
+$(".lightbox-next").addEventListener("click", () => stepLightbox(1));
 
 lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) {
-    closeLightbox();
-  }
+  if (event.target === lightbox || event.target.classList.contains("lightbox-stage")) closeLightbox();
 });
 
 document.addEventListener("keydown", (event) => {
-  if (!lightbox.classList.contains("is-open")) return;
+  if (lightbox.hidden) return;
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") stepLightbox(-1);
+  if (event.key === "ArrowRight") stepLightbox(1);
 
-  if (event.key === "Escape") {
-    closeLightbox();
-  }
-
-  if (event.key === "ArrowLeft") {
-    showPreviousImage();
-  }
-
-  if (event.key === "ArrowRight") {
-    showNextImage();
+  // Mantém o foco dentro do diálogo
+  if (event.key === "Tab") {
+    const focusable = $$("button", lightbox);
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 });
 
-/* ========================================
-   BEHIND THE SCENES LINK
-======================================== */
+// Deslizar no telemóvel
+let touchStartX = 0;
+lightbox.addEventListener("touchstart", (event) => (touchStartX = event.touches[0].clientX), { passive: true });
+lightbox.addEventListener("touchend", (event) => {
+  const delta = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(delta) > 50) stepLightbox(delta < 0 ? 1 : -1);
+});
 
-const showCategoryLink = document.querySelector("[data-show-category]");
+/* ==========================================================
+   BASTIDORES: scroll horizontal fixo
+========================================================== */
 
-if (showCategoryLink) {
-  showCategoryLink.addEventListener("click", () => {
-    setActiveFilter(showCategoryLink.dataset.showCategory);
+const bts = $(".bts");
+const btsTrack = $(".bts-track");
+const btsBar = $(".bts-progress span");
+const horizontalQuery = window.matchMedia("(min-width: 901px)");
+let btsDistance = 0;
+
+function measureBts() {
+  if (!bts) return;
+  if (!horizontalQuery.matches || reduceMotion) {
+    bts.style.height = "";
+    btsTrack.style.transform = "";
+    btsDistance = 0;
+    return;
+  }
+  const last = btsTrack.lastElementChild;
+  const sidePadding = parseFloat(getComputedStyle(btsTrack).paddingLeft) || 0;
+  btsDistance = Math.max(0, last.offsetLeft + last.offsetWidth + sidePadding - window.innerWidth);
+  bts.style.height = `${btsDistance + window.innerHeight}px`;
+}
+
+function updateBts() {
+  if (!btsDistance) return;
+  const progress = clamp(-bts.getBoundingClientRect().top / btsDistance, 0, 1);
+  btsTrack.style.transform = `translate3d(${(-progress * btsDistance).toFixed(1)}px, 0, 0)`;
+  btsBar.style.transform = `scaleX(${progress})`;
+}
+
+/* ==========================================================
+   PROCESSO: linha de progresso
+========================================================== */
+
+const processBody = $(".process-body");
+const processSteps = $$(".process-steps li");
+
+function updateProcess() {
+  if (!processBody) return;
+  const rect = processBody.getBoundingClientRect();
+  const marker = window.innerHeight * 0.6;
+  const progress = clamp((marker - rect.top) / rect.height, 0, 1);
+  processBody.style.setProperty("--progress", progress.toFixed(3));
+
+  processSteps.forEach((step) => {
+    step.classList.toggle("is-passed", step.getBoundingClientRect().top < marker);
   });
 }
 
-/* ========================================
-   MOBILE NAVIGATION
-======================================== */
+/* ==========================================================
+   CONTACTO: botão magnético + hora local (Angola, WAT)
+========================================================== */
 
-const menuToggle = document.querySelector(".menu-toggle");
-const mainNavigation = document.querySelector(".main-nav");
-
-if (menuToggle && mainNavigation) {
-  const closeMenu = () => {
-    mainNavigation.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir navegação");
-  };
-
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-
-    mainNavigation.classList.toggle("is-open", !isOpen);
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Abrir navegação" : "Fechar navegação",
-    );
-  });
-
-  mainNavigation.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("click", (event) => {
-    const clickedInsideMenu = mainNavigation.contains(event.target);
-    const clickedToggle = menuToggle.contains(event.target);
-
-    if (!clickedInsideMenu && !clickedToggle) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
+if (finePointer && !reduceMotion) {
+  $$("[data-magnetic]").forEach((button) => {
+    button.addEventListener("pointermove", (event) => {
+      const rect = button.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top - rect.height / 2;
+      button.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+    });
+    button.addEventListener("pointerleave", () => (button.style.transform = ""));
   });
 }
 
-/* ========================================
-   INITIAL RENDER
-======================================== */
+const localTime = $("#local-time");
+const timeFormatter = new Intl.DateTimeFormat("pt-PT", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Africa/Luanda",
+});
 
-renderPortfolio();
+function updateClock() {
+  localTime.textContent = `${timeFormatter.format(new Date())} — Angola`;
+}
+
+updateClock();
+setInterval(updateClock, 30000);
+$("#year").textContent = new Date().getFullYear();
+
+/* ==========================================================
+   MENU MÓVEL
+========================================================== */
+
+const menuToggle = $(".menu-toggle");
+const mainNav = $("#main-navigation");
+
+function setMenu(open) {
+  mainNav.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
+  document.body.classList.toggle("is-locked", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fechar navegação" : "Abrir navegação");
+}
+
+menuToggle.addEventListener("click", () =>
+  setMenu(menuToggle.getAttribute("aria-expanded") !== "true"),
+);
+$$("a", mainNav).forEach((link) => link.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mainNav.classList.contains("is-open")) setMenu(false);
+});
+
+/* ==========================================================
+   CICLO DE SCROLL
+========================================================== */
+
+let ticking = false;
+
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    updateHeader();
+    updateWords();
+    updateParallax();
+    updateBts();
+    updateProcess();
+    ticking = false;
+  });
+}
+
+function onResize() {
+  measureBts();
+  moveIndicator();
+  onScroll();
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onResize);
+window.addEventListener("load", onResize);
+// As imagens lazy mudam a altura da página: recalcula sem esperar por scroll.
+new ResizeObserver(onScroll).observe(document.body);
+onResize();

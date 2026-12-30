@@ -4,343 +4,417 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171715">
-
+  <meta name="theme-color" content="#0e0e0d">
   <meta name="description"
     content="Leonardo Bongue — Fotografia, vídeo e conteúdos visuais. Imagens com intenção. Histórias que ficam.">
 
   <title>Leonardo Bongue — Photography</title>
 
+  <script>document.documentElement.classList.add("js");</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
     rel="stylesheet">
 
+  <link rel="preload" as="image" href="assets/images/hero/hero-main.jpg">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
   <!-- HEADER -->
   <header class="site-header">
-    <div class="header-inner">
-      <a href="#inicio" class="brand" aria-label="Leonardo Bongue, início">
-        <span class="brand-name">LEONARDO BONGUE</span>
-        <span class="brand-subtitle">PHOTOGRAPHY</span>
-      </a>
+    <a href="#inicio" class="brand" aria-label="Leonardo Bongue, início">
+      <span class="brand-mark" aria-hidden="true">LB</span>
+      <span class="brand-text">
+        <span>Leonardo Bongue</span>
+        <span>Photography</span>
+      </span>
+    </a>
 
-      <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false"
-        aria-controls="main-navigation">
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
-        <a href="#portfolio">Portfólio</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <a href="#contacto" class="header-cta">
-        Vamos conversar <span>↗</span>
-      </a>
+    <div class="folio" aria-hidden="true">
+      <span class="folio-number"><span id="folio-number">00</span> / 07</span>
+      <span class="folio-title" id="folio-title">Início</span>
     </div>
+
+    <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
+      <a href="#sobre"><sup>01</sup>Sobre</a>
+      <a href="#servicos"><sup>03</sup>Serviços</a>
+      <a href="#trabalho"><sup>04</sup>Trabalho</a>
+      <a href="#processo"><sup>06</sup>Processo</a>
+      <a href="#contacto" class="nav-cta">Vamos conversar <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false"
+      aria-controls="main-navigation">
+      <span></span><span></span>
+    </button>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <p class="eyebrow">FOTOGRAFIA · VÍDEO · CONTEÚDO VISUAL</p>
+  <main id="conteudo">
+    <!-- 00 · HERO -->
+    <section class="hero" id="inicio" data-folio="00" data-title="Início">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-slide is-active" src="assets/images/hero/hero-main.jpg" alt="" data-label="Storymaker">
+        <img class="hero-slide" src="assets/images/hero/hero-02.jpg" alt="" data-label="Videomaker">
+        <img class="hero-slide" src="assets/images/hero/hero-03.jpg" alt="" data-label="Marcas & Eventos">
+      </div>
 
-        <h1>
-          Imagens com intenção.
-          <span>Histórias que ficam.</span>
-        </h1>
+      <div class="viewfinder" aria-hidden="true">
+        <span class="vf-corner vf-tl"></span>
+        <span class="vf-corner vf-tr"></span>
+        <span class="vf-corner vf-bl"></span>
+        <span class="vf-corner vf-br"></span>
+        <span class="vf-rec"><i></i>REC <span id="timecode">00:00:00:00</span></span>
+        <span class="vf-meta"><span id="slide-label">Storymaker</span> · <span id="slide-count">01 / 03</span></span>
+        <span class="vf-cross"></span>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-top">
+          <p class="eyebrow">Fotografia · Vídeo · Conteúdo visual</p>
+          <h1 class="hero-title">
+            <span class="line"><span>Imagens com intenção.</span></span>
+            <span class="line"><span><em>Histórias que ficam.</em></span></span>
+          </h1>
+        </div>
 
         <div class="hero-bottom">
-          <p>
-            Criador visual com paixão por contar histórias
-            através da imagem.
+          <p class="hero-name" aria-hidden="true">
+            <span class="line"><span>Leonardo</span></span>
+            <span class="line"><span>Bongue<sup>LB</sup></span></span>
           </p>
 
-          <a href="#portfolio" class="text-link">
-            Explorar trabalhos <span>↓</span>
-          </a>
+          <div class="hero-aside">
+            <p>Criador visual com paixão por contar histórias através da imagem.</p>
+            <a href="#trabalho" class="pill pill-light">Ver trabalho <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-      </div>
-
-      <div class="hero-visual">
-        <img src="assets/images/hero/hero-02.jpg" alt="Registo de uma produção audiovisual" fetchpriority="high">
-        <span class="image-index">01 / VISUAL STORIES</span>
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
-    <section class="portfolio section" id="portfolio">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">UMA SELECÇÃO DO MEU TRABALHO</p>
-          <h2>Histórias através da imagem<span>.</span></h2>
-        </div>
-
-        <p class="section-intro">
-          Pessoas, momentos e marcas. Cada imagem guarda
-          uma perspectiva e uma história.
-        </p>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Videomaker</span><i>✦</i><span>Storymaker</span><i>✦</i><span>Social Media</span><i>✦</i><span>Fotografia</span><i>✦</i>
+        <span>Videomaker</span><i>✦</i><span>Storymaker</span><i>✦</i><span>Social Media</span><i>✦</i><span>Fotografia</span><i>✦</i>
       </div>
+    </div>
 
-      <div class="portfolio-toolbar">
-        <div class="portfolio-filters" role="group" aria-label="Filtrar trabalhos">
-          <button class="filter-button is-active" data-filter="all" aria-pressed="true">
-            Todos
-          </button>
-          <button class="filter-button" data-filter="portraits" aria-pressed="false">
-            Retratos
-          </button>
-          <button class="filter-button" data-filter="events" aria-pressed="false">
-            Eventos
-          </button>
-          <button class="filter-button" data-filter="brands" aria-pressed="false">
-            Marcas
-          </button>
-          <button class="filter-button" data-filter="behind-scenes" aria-pressed="false">
-            Bastidores
-          </button>
-        </div>
-
-        <p class="portfolio-count" aria-live="polite"></p>
-      </div>
-
-      <div class="portfolio-grid" id="portfolio-grid">
-        <!-- Fotografias inseridas pelo JavaScript -->
-      </div>
-
-      <div class="portfolio-more">
-        <button class="text-link" id="load-more" type="button">
-          Ver mais trabalhos <span>↓</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- BEHIND THE SCENES FEATURE -->
-    <section class="behind-feature section">
-      <div class="behind-feature-image">
-        <img src="assets/images/behind-scenes/behind-scenes-04.jpg" alt="Bastidores de uma produção audiovisual"
-          loading="lazy">
-      </div>
-
-      <div class="behind-feature-copy">
-        <p class="eyebrow">PARA ALÉM DA IMAGEM FINAL</p>
-        <h2>O processo também conta uma história<span>.</span></h2>
-
-        <p>
-          Cada projecto envolve preparação, criatividade
-          e atenção aos detalhes. É nos bastidores que
-          muitas histórias começam a ganhar forma.
-        </p>
-
-        <a href="#portfolio" class="text-link" data-show-category="behind-scenes">
-          Explorar bastidores <span>↗</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about section" id="sobre">
-      <div class="about-image">
-        <img src="assets/images/about/about-01.jpg" alt="Leonardo Bongue" loading="lazy">
-        <span class="image-index">LEONARDO BONGUE</span>
+    <!-- 01 · SOBRE -->
+    <section class="about section" id="sobre" data-folio="01" data-title="Sobre">
+      <div class="about-media">
+        <figure class="about-main" data-reveal>
+          <img src="assets/images/about/about-01.jpg" alt="Retrato de Leonardo Bongue" loading="lazy" data-parallax="0.06">
+          <figcaption>LB — Retrato</figcaption>
+        </figure>
+        <figure class="about-small" data-reveal>
+          <img src="assets/images/about/about-03.jpg" alt="" loading="lazy">
+        </figure>
       </div>
 
       <div class="about-copy">
-        <p class="eyebrow">POR TRÁS DA CÂMARA</p>
+        <p class="section-label" data-reveal><span>01</span> Sobre — Por trás da câmara</p>
 
-        <h2>Olhar atento. Histórias com significado.</h2>
+        <h2 class="statement" data-words>
+          Transformo ideias em narrativas visuais cuidadas, humanas e memoráveis.
+        </h2>
 
-        <p>
-          Sou Leonardo Bongue, criador visual com paixão por
-          contar histórias através da imagem.
-        </p>
+        <div class="about-text" data-reveal>
+          <p>
+            Sou Leonardo Bongue, criador visual com paixão por contar histórias através da imagem.
+            Trabalho entre fotografia, vídeo e conteúdos para redes sociais, à procura da forma certa
+            de mostrar o que torna cada pessoa ou marca única.
+          </p>
 
-        <p>
-          Trabalho entre fotografia, vídeo e conteúdos para
-          redes sociais, criando narrativas visuais cuidadas,
-          humanas e memoráveis.
-        </p>
+          <ul class="tags" aria-label="Áreas de trabalho">
+            <li>Fotografia</li>
+            <li>Vídeo</li>
+            <li>Stories</li>
+            <li>Social Media</li>
+          </ul>
 
-        <a href="#contacto" class="text-link">
-          Vamos trabalhar juntos <span>↗</span>
-        </a>
+          <a href="#contacto" class="link-arrow">Vamos trabalhar juntos <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="services section" id="servicos">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">O QUE POSSO CRIAR CONTIGO</p>
-          <h2>Serviços<span>.</span></h2>
-        </div>
+    <!-- 02 · ABORDAGEM -->
+    <section class="approach section" id="abordagem" data-folio="02" data-title="Abordagem">
+      <p class="section-label" data-reveal><span>02</span> Abordagem</p>
 
-        <p class="section-intro">
-          Soluções visuais pensadas de acordo com cada
-          projecto, objectivo e história.
-        </p>
-      </div>
+      <h2 class="approach-title" data-reveal>
+        Perceber a <em>pessoa</em>, a <em>marca</em> e a <em>mensagem</em>.
+      </h2>
 
-      <div class="services-list">
-        <article class="service">
-          <span class="service-number">01</span>
-          <div>
-            <h3>Videomaker</h3>
-            <p>Vídeos promocionais, institucionais e de eventos, do conceito à edição.</p>
-          </div>
-          <span class="service-arrow">↗</span>
+      <div class="approach-grid">
+        <article data-reveal>
+          <span>A</span>
+          <h3>Pessoa</h3>
+          <p>Quem está à frente da câmara, a sua presença e o que a torna única.</p>
         </article>
-
-        <article class="service">
-          <span class="service-number">02</span>
-          <div>
-            <h3>Storymaker</h3>
-            <p>Cobertura dinâmica de stories, bastidores, eventos, lançamentos e experiências.</p>
-          </div>
-          <span class="service-arrow">↗</span>
+        <article data-reveal>
+          <span>B</span>
+          <h3>Marca</h3>
+          <p>A identidade, o tom e o lugar onde cada imagem vai viver.</p>
         </article>
-
-        <article class="service">
-          <span class="service-number">03</span>
-          <div>
-            <h3>Social Media</h3>
-            <p>Conteúdos visuais consistentes para comunicar marcas nas redes sociais.</p>
-          </div>
-          <span class="service-arrow">↗</span>
-        </article>
-
-        <article class="service">
-          <span class="service-number">04</span>
-          <div>
-            <h3>Fotografia</h3>
-            <p>Retratos, fotografia de marca, eventos e celebrações.</p>
-          </div>
-          <span class="service-arrow">↗</span>
+        <article data-reveal>
+          <span>C</span>
+          <h3>Mensagem</h3>
+          <p>O que cada imagem precisa de dizer, e a quem.</p>
         </article>
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="process section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">DO PRIMEIRO CONTACTO À ENTREGA</p>
-          <h2>Como acontece<span>.</span></h2>
-        </div>
+    <!-- 03 · SERVIÇOS -->
+    <section class="services section" id="servicos" data-folio="03" data-title="Serviços">
+      <div class="section-head">
+        <p class="section-label" data-reveal><span>03</span> O que posso criar contigo</p>
+        <h2 class="section-title" data-reveal>Serviços<em>.</em></h2>
       </div>
 
-      <div class="process-grid">
-        <article>
-          <span>01</span>
-          <h3>Conversa inicial</h3>
-          <p>Conhecer a ideia, as necessidades e os objectivos.</p>
-        </article>
+      <ol class="services-list">
+        <li class="service" data-reveal>
+          <a href="#trabalho" data-filter-link="behind-scenes" data-preview="0">
+            <span class="service-num">01</span>
+            <span class="service-name">Videomaker</span>
+            <span class="service-desc">Vídeos promocionais, institucionais e de eventos, com uma linguagem alinhada com a identidade de cada projeto.</span>
+            <img class="service-thumb" src="assets/images/hero/hero-02.jpg" alt="" loading="lazy">
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="service" data-reveal>
+          <a href="#trabalho" data-filter-link="events" data-preview="1">
+            <span class="service-num">02</span>
+            <span class="service-name">Storymaker</span>
+            <span class="service-desc">Cobertura dinâmica de stories: bastidores, eventos, lançamentos e experiências, no momento em que acontecem.</span>
+            <img class="service-thumb" src="assets/images/hero/hero-main.jpg" alt="" loading="lazy">
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="service" data-reveal>
+          <a href="#trabalho" data-filter-link="brands" data-preview="2">
+            <span class="service-num">03</span>
+            <span class="service-name">Social Media</span>
+            <span class="service-desc">Conteúdos visuais consistentes para comunicar marcas nas redes sociais.</span>
+            <img class="service-thumb" src="assets/images/hero/hero-03.jpg" alt="" loading="lazy">
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="service" data-reveal>
+          <a href="#trabalho" data-filter-link="portraits" data-preview="3">
+            <span class="service-num">04</span>
+            <span class="service-name">Fotografia</span>
+            <span class="service-desc">Pessoas, marcas e momentos. Retratos, fotografia de marca, eventos e celebrações.</span>
+            <img class="service-thumb" src="assets/images/portraits/portrait-04.jpg" alt="" loading="lazy">
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ol>
 
-        <article>
-          <span>02</span>
-          <h3>Proposta</h3>
-          <p>Definir a abordagem e os detalhes do projecto.</p>
-        </article>
-
-        <article>
-          <span>03</span>
-          <h3>Produção</h3>
-          <p>Dar vida à ideia através da imagem.</p>
-        </article>
-
-        <article>
-          <span>04</span>
-          <h3>Edição</h3>
-          <p>Trabalhar cada detalhe e construir a narrativa.</p>
-        </article>
-
-        <article>
-          <span>05</span>
-          <h3>Entrega</h3>
-          <p>Partilhar o resultado final do projecto.</p>
-        </article>
+      <div class="service-preview" aria-hidden="true">
+        <img src="assets/images/hero/hero-02.jpg" alt="">
+        <img src="assets/images/hero/hero-main.jpg" alt="">
+        <img src="assets/images/hero/hero-03.jpg" alt="">
+        <img src="assets/images/portraits/portrait-04.jpg" alt="">
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact section" id="contacto">
-      <p class="eyebrow">NOVOS PROJECTOS · NOVAS HISTÓRIAS</p>
-
-      <h2>Vamos criar<br><span>juntos?</span></h2>
-
-      <p class="contact-description">
-        Agenda aberta para novos projectos.
-        Fala comigo para partilharmos ideias, disponibilidade
-        e próximos passos.
-      </p>
-
-      <a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer" class="contact-button">
-        Falar pelo WhatsApp <span>↗</span>
-      </a>
-
-      <div class="contact-details">
+    <!-- 04 · TRABALHO -->
+    <section class="work section" id="trabalho" data-folio="04" data-title="Trabalho">
+      <div class="section-head work-head">
         <div>
-          <span>INSTAGRAM</span>
-          <p>Leonardo Bongue</p>
+          <p class="section-label" data-reveal><span>04</span> Uma seleção do meu trabalho</p>
+          <h2 class="section-title" data-reveal>Histórias através<br>da imagem<em>.</em></h2>
+        </div>
+        <p class="work-chapter" id="work-chapter" aria-live="polite" data-reveal>
+          Pessoas, marcas e momentos. Cada imagem guarda uma perspectiva e uma história.
+        </p>
+      </div>
+
+      <div class="work-toolbar" data-reveal>
+        <div class="filters" role="group" aria-label="Filtrar trabalhos">
+          <span class="filter-indicator" aria-hidden="true"></span>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todos <sup></sup></button>
+          <button class="filter" type="button" data-filter="portraits" aria-pressed="false">Retratos <sup></sup></button>
+          <button class="filter" type="button" data-filter="events" aria-pressed="false">Eventos <sup></sup></button>
+          <button class="filter" type="button" data-filter="brands" aria-pressed="false">Marcas <sup></sup></button>
+          <button class="filter" type="button" data-filter="behind-scenes" aria-pressed="false">Bastidores <sup></sup></button>
+        </div>
+        <p class="work-count" id="work-count"></p>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <!-- Fotografias inseridas pelo JavaScript -->
+      </div>
+
+      <div class="work-more">
+        <button class="pill" id="load-more" type="button">Ver mais trabalhos <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+
+    <!-- 05 · BASTIDORES -->
+    <section class="bts" id="bastidores" data-folio="05" data-title="Bastidores">
+      <div class="bts-sticky">
+        <div class="bts-track">
+          <div class="bts-intro">
+            <p class="section-label"><span>05</span> Para além da imagem final</p>
+            <h2>O processo também conta uma <em>história.</em></h2>
+            <p>
+              Cada projeto envolve preparação, criatividade e atenção aos detalhes.
+              É nos bastidores que muitas histórias começam a ganhar forma.
+            </p>
+            <span class="bts-hint" aria-hidden="true">Continua a descer →</span>
+          </div>
+
+          <figure class="bts-item">
+            <img src="assets/images/behind-scenes/behind-scenes-01.jpg" alt="Bastidores: preparação da iluminação" loading="lazy">
+            <figcaption><span>B—01</span> Preparação</figcaption>
+          </figure>
+          <figure class="bts-item is-tall">
+            <img src="assets/images/behind-scenes/behind-scenes-03.jpg" alt="Bastidores: montagem do set" loading="lazy">
+            <figcaption><span>B—02</span> Montagem do set</figcaption>
+          </figure>
+          <figure class="bts-item">
+            <img src="assets/images/behind-scenes/behind-scenes-05.jpg" alt="Bastidores: ajuste da luz" loading="lazy">
+            <figcaption><span>B—03</span> Luz</figcaption>
+          </figure>
+          <figure class="bts-item">
+            <img src="assets/images/behind-scenes/behind-scenes-02.jpg" alt="Bastidores: revisão do material" loading="lazy">
+            <figcaption><span>B—04</span> Revisão</figcaption>
+          </figure>
+          <figure class="bts-item is-wide">
+            <img src="assets/images/behind-scenes/behind-scenes-04.jpg" alt="Bastidores: edição de vídeo" loading="lazy">
+            <figcaption><span>B—05</span> Edição</figcaption>
+          </figure>
         </div>
 
-        <div>
-          <span>CONTACTO</span>
-          <p>928 353 488</p>
-        </div>
+        <div class="bts-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
 
-        <div>
-          <span>WHATSAPP</span>
-          <p>955 002 672</p>
+    <!-- 06 · PROCESSO -->
+    <section class="process section" id="processo" data-folio="06" data-title="Processo">
+      <div class="process-head">
+        <p class="section-label" data-reveal><span>06</span> Do primeiro contacto à entrega</p>
+        <h2 class="section-title" data-reveal>Como<br>trabalhamos<em>.</em></h2>
+        <a href="#contacto" class="pill" data-reveal>Pedir proposta <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="process-body">
+      <span class="process-line" aria-hidden="true"><span></span></span>
+      <ol class="process-steps">
+        <li data-reveal>
+          <span class="step-num">01</span>
+          <div>
+            <h3>Conversa inicial</h3>
+            <p>Conhecemos a ideia, as necessidades e os objetivos.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">02</span>
+          <div>
+            <h3>Proposta</h3>
+            <p>Definimos a abordagem, o formato e os detalhes do projeto.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">03</span>
+          <div>
+            <h3>Produção</h3>
+            <p>Damos vida à ideia através da imagem.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">04</span>
+          <div>
+            <h3>Edição</h3>
+            <p>Trabalhamos cada detalhe e construímos a narrativa.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="step-num">05</span>
+          <div>
+            <h3>Entrega</h3>
+            <p>Recebes os ficheiros prontos para o uso combinado.</p>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </section>
+
+    <!-- 07 · CONTACTO -->
+    <section class="contact section" id="contacto" data-folio="07" data-title="Contacto">
+      <p class="section-label" data-reveal><span>07</span> Novos projetos · Novas histórias</p>
+
+      <h2 class="contact-title">
+        <span class="line"><span>Vamos criar</span></span>
+        <span class="line"><span><em>juntos?</em></span></span>
+      </h2>
+
+      <div class="contact-row" data-reveal>
+        <p>Agenda aberta para novos projetos. Solicita uma proposta para o teu projeto.</p>
+
+        <div class="contact-actions">
+          <a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer" class="pill pill-accent" data-magnetic>
+            Falar pelo WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+          <a href="tel:+244928353488" class="pill">Ligar <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+
+      <dl class="contact-details" data-reveal>
+        <div>
+          <dt>Instagram</dt>
+          <dd>Leonardo Bongue</dd>
+        </div>
+        <div>
+          <dt>Contacto</dt>
+          <dd><a href="tel:+244928353488">928 353 488</a></dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer">955 002 672</a></dd>
+        </div>
+        <div>
+          <dt>Hora local</dt>
+          <dd id="local-time">—</dd>
+        </div>
+      </dl>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a href="#inicio" class="brand">
-      <span class="brand-name">LEONARDO BONGUE</span>
-      <span class="brand-subtitle">PHOTOGRAPHY</span>
-    </a>
-
-    <p>Imagens com intenção. Histórias que ficam.</p>
-
-    <a href="#inicio" class="back-to-top">VOLTAR AO TOPO ↑</a>
+    <div class="footer-row">
+      <span>© <span id="year">2026</span> Leonardo Bongue Photography</span>
+      <span>Imagens com intenção. Histórias que ficam.</span>
+      <a href="#inicio" class="link-arrow">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </div>
+    <p class="footer-word" aria-hidden="true">Bongue</p>
   </footer>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Fechar imagem">
-      ×
-    </button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagens" hidden>
+    <div class="lightbox-bar">
+      <span id="lightbox-category"></span>
+      <span id="lightbox-counter"></span>
+      <button class="lightbox-close" type="button" aria-label="Fechar imagem">Fechar ✕</button>
+    </div>
 
-    <button class="lightbox-prev" type="button" aria-label="Imagem anterior">
-      ‹
-    </button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Imagem anterior">←</button>
 
-    <figure class="lightbox-content">
+    <figure class="lightbox-stage">
       <img src="" alt="" id="lightbox-image">
-      <figcaption>
-        <span id="lightbox-category"></span>
-        <span id="lightbox-counter"></span>
-      </figcaption>
     </figure>
 
-    <button class="lightbox-next" type="button" aria-label="Imagem seguinte">
-      ›
-    </button>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Imagem seguinte">→</button>
   </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">Ver</span></div>
 </body>
 
 </html>
