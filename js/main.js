@@ -536,6 +536,45 @@ if (finePointer && !reduceMotion) {
 $("#year").textContent = new Date().getFullYear();
 
 /* ==========================================================
+   TEMA CLARO / ESCURO
+========================================================== */
+
+const themeToggle = $(".theme-toggle");
+const themeMeta = $('meta[name="theme-color"]');
+
+function renderTheme() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Mudar para o tema claro" : "Mudar para o tema escuro");
+  if (themeMeta) themeMeta.content = dark ? "#0e0e0d" : "#f3efe6";
+}
+
+function applyTheme(next) {
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  renderTheme();
+}
+
+themeToggle.addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+
+  if (reduceMotion) return applyTheme(next);
+
+  // Fusão suave da página inteira (sem as cores a cruzarem-se elemento a elemento)
+  if (document.startViewTransition) {
+    document.startViewTransition(() => applyTheme(next));
+    return;
+  }
+
+  root.classList.add("theme-fade");
+  applyTheme(next);
+  setTimeout(() => root.classList.remove("theme-fade"), 900);
+});
+
+renderTheme();
+
+/* ==========================================================
    MENU MÓVEL
 ========================================================== */
 
