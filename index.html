@@ -13,8 +13,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
@@ -22,28 +23,35 @@
 </head>
 
 <body>
+  <!-- HEADER -->
   <header class="site-header">
-    <a href="#inicio" class="brand" aria-label="Leonardo Bongue, início">
-      <span class="brand-name">LEONARDO BONGUE</span>
-      <span class="brand-subtitle">PHOTOGRAPHY</span>
-    </a>
+    <div class="header-inner">
+      <a href="#inicio" class="brand" aria-label="Leonardo Bongue, início">
+        <span class="brand-name">LEONARDO BONGUE</span>
+        <span class="brand-subtitle">PHOTOGRAPHY</span>
+      </a>
 
-    <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="main-navigation">
-      <span></span>
-      <span></span>
-    </button>
+      <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false"
+        aria-controls="main-navigation">
+        <span></span>
+        <span></span>
+      </button>
 
-    <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
-      <a href="#portfolio">Portfólio</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+      <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
 
-    <a href="#contacto" class="header-cta">Vamos conversar <span>↗</span></a>
+      <a href="#contacto" class="header-cta">
+        Vamos conversar <span>↗</span>
+      </a>
+    </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="hero-copy">
         <p class="eyebrow">FOTOGRAFIA · VÍDEO · CONTEÚDO VISUAL</p>
@@ -66,12 +74,12 @@
       </div>
 
       <div class="hero-visual">
-        <img src="assets/images/hero/hero-main.jpg" alt="Registo fotográfico de uma produção visual"
-          fetchpriority="high">
+        <img src="assets/images/hero/hero-02.jpg" alt="Registo de uma produção audiovisual" fetchpriority="high">
         <span class="image-index">01 / VISUAL STORIES</span>
       </div>
     </section>
 
+    <!-- PORTFOLIO -->
     <section class="portfolio section" id="portfolio">
       <div class="section-heading">
         <div>
@@ -85,73 +93,63 @@
         </p>
       </div>
 
-      <div class="portfolio-grid">
-        <figure class="portfolio-item portfolio-large">
-          <img src="assets/images/events/event-09.jpg" alt="Registo de um evento" loading="lazy">
-          <figcaption>
-            <span>Eventos & Celebrações</span>
-            <span>01</span>
-          </figcaption>
-        </figure>
+      <div class="portfolio-toolbar">
+        <div class="portfolio-filters" role="group" aria-label="Filtrar trabalhos">
+          <button class="filter-button is-active" data-filter="all" aria-pressed="true">
+            Todos
+          </button>
+          <button class="filter-button" data-filter="portraits" aria-pressed="false">
+            Retratos
+          </button>
+          <button class="filter-button" data-filter="events" aria-pressed="false">
+            Eventos
+          </button>
+          <button class="filter-button" data-filter="brands" aria-pressed="false">
+            Marcas
+          </button>
+          <button class="filter-button" data-filter="behind-scenes" aria-pressed="false">
+            Bastidores
+          </button>
+        </div>
 
-        <figure class="portfolio-item portfolio-tall">
-          <img src="assets/images/portraits/portrait-02.jpg" alt="Retrato profissional" loading="lazy">
-          <figcaption>
-            <span>Retratos</span>
-            <span>02</span>
-          </figcaption>
-        </figure>
+        <p class="portfolio-count" aria-live="polite"></p>
+      </div>
 
-        <figure class="portfolio-item">
-          <img src="assets/images/brands/brand-04.jpg" alt="Trabalho visual com uma equipa" loading="lazy">
-          <figcaption>
-            <span>Marcas & Campanhas</span>
-            <span>03</span>
-          </figcaption>
-        </figure>
+      <div class="portfolio-grid" id="portfolio-grid">
+        <!-- Fotografias inseridas pelo JavaScript -->
+      </div>
 
-        <figure class="portfolio-item portfolio-wide">
-          <img src="assets/images/events/event-15.jpg" alt="Cobertura de evento" loading="lazy">
-          <figcaption>
-            <span>Eventos & Celebrações</span>
-            <span>04</span>
-          </figcaption>
-        </figure>
-
-        <figure class="portfolio-item">
-          <img src="assets/images/portraits/portrait-08.jpg" alt="Retrato" loading="lazy">
-          <figcaption>
-            <span>Retratos</span>
-            <span>05</span>
-          </figcaption>
-        </figure>
-
-        <figure class="portfolio-item portfolio-tall">
-          <img src="assets/images/brands/brand-06.jpg" alt="Trabalho de fotografia de marca" loading="lazy">
-          <figcaption>
-            <span>Marcas & Campanhas</span>
-            <span>06</span>
-          </figcaption>
-        </figure>
-
-        <figure class="portfolio-item">
-          <img src="assets/images/events/event-05.jpg" alt="Momento de um evento" loading="lazy">
-          <figcaption>
-            <span>Eventos & Celebrações</span>
-            <span>07</span>
-          </figcaption>
-        </figure>
-
-        <figure class="portfolio-item">
-          <img src="assets/images/portraits/portrait-12.jpg" alt="Retrato profissional" loading="lazy">
-          <figcaption>
-            <span>Retratos</span>
-            <span>08</span>
-          </figcaption>
-        </figure>
+      <div class="portfolio-more">
+        <button class="text-link" id="load-more" type="button">
+          Ver mais trabalhos <span>↓</span>
+        </button>
       </div>
     </section>
 
+    <!-- BEHIND THE SCENES FEATURE -->
+    <section class="behind-feature section">
+      <div class="behind-feature-image">
+        <img src="assets/images/behind-scenes/behind-scenes-04.jpg" alt="Bastidores de uma produção audiovisual"
+          loading="lazy">
+      </div>
+
+      <div class="behind-feature-copy">
+        <p class="eyebrow">PARA ALÉM DA IMAGEM FINAL</p>
+        <h2>O processo também conta uma história<span>.</span></h2>
+
+        <p>
+          Cada projecto envolve preparação, criatividade
+          e atenção aos detalhes. É nos bastidores que
+          muitas histórias começam a ganhar forma.
+        </p>
+
+        <a href="#portfolio" class="text-link" data-show-category="behind-scenes">
+          Explorar bastidores <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
     <section class="about section" id="sobre">
       <div class="about-image">
         <img src="assets/images/about/about-01.jpg" alt="Leonardo Bongue" loading="lazy">
@@ -180,6 +178,7 @@
       </div>
     </section>
 
+    <!-- SERVICES -->
     <section class="services section" id="servicos">
       <div class="section-heading">
         <div>
@@ -198,10 +197,7 @@
           <span class="service-number">01</span>
           <div>
             <h3>Videomaker</h3>
-            <p>
-              Vídeos promocionais, institucionais e de eventos,
-              do conceito à edição.
-            </p>
+            <p>Vídeos promocionais, institucionais e de eventos, do conceito à edição.</p>
           </div>
           <span class="service-arrow">↗</span>
         </article>
@@ -210,10 +206,7 @@
           <span class="service-number">02</span>
           <div>
             <h3>Storymaker</h3>
-            <p>
-              Cobertura dinâmica de stories, bastidores,
-              eventos, lançamentos e experiências.
-            </p>
+            <p>Cobertura dinâmica de stories, bastidores, eventos, lançamentos e experiências.</p>
           </div>
           <span class="service-arrow">↗</span>
         </article>
@@ -222,10 +215,7 @@
           <span class="service-number">03</span>
           <div>
             <h3>Social Media</h3>
-            <p>
-              Conteúdos visuais consistentes para
-              comunicar marcas nas redes sociais.
-            </p>
+            <p>Conteúdos visuais consistentes para comunicar marcas nas redes sociais.</p>
           </div>
           <span class="service-arrow">↗</span>
         </article>
@@ -234,16 +224,14 @@
           <span class="service-number">04</span>
           <div>
             <h3>Fotografia</h3>
-            <p>
-              Retratos, fotografia de marca, eventos
-              e celebrações.
-            </p>
+            <p>Retratos, fotografia de marca, eventos e celebrações.</p>
           </div>
           <span class="service-arrow">↗</span>
         </article>
       </div>
     </section>
 
+    <!-- PROCESS -->
     <section class="process section">
       <div class="section-heading">
         <div>
@@ -285,6 +273,7 @@
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section class="contact section" id="contacto">
       <p class="eyebrow">NOVOS PROJECTOS · NOVAS HISTÓRIAS</p>
 
@@ -329,6 +318,29 @@
 
     <a href="#inicio" class="back-to-top">VOLTAR AO TOPO ↑</a>
   </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem">
+      ×
+    </button>
+
+    <button class="lightbox-prev" type="button" aria-label="Imagem anterior">
+      ‹
+    </button>
+
+    <figure class="lightbox-content">
+      <img src="" alt="" id="lightbox-image">
+      <figcaption>
+        <span id="lightbox-category"></span>
+        <span id="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+
+    <button class="lightbox-next" type="button" aria-label="Imagem seguinte">
+      ›
+    </button>
+  </div>
 </body>
 
 </html>
