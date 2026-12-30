@@ -67,8 +67,8 @@
   --surface: #ddd7c8;
   --text: #1b1a17;
   --muted: #666156;
-  --dim: #6b6559;
-  --accent: #7d5e27;
+  --dim: #7a7468;
+  --accent: #8c6a30;
   --rec: #d23a40;
   --line: rgba(27, 26, 23, 0.12);
   --line-strong: rgba(27, 26, 23, 0.3);
@@ -102,7 +102,7 @@
   --surface: #1d1d1a;
   --text: #f1ede5;
   --muted: #9b968c;
-  --dim: #857f74;
+  --dim: #5f5b54;
   --accent: #c9a46a;
   --line: rgba(241, 237, 229, 0.12);
   --line-strong: rgba(241, 237, 229, 0.28);
@@ -1324,10 +1324,11 @@ main:focus {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+  color: var(--on-photo);
 }
 
 .bts-item figcaption span {
-  color: var(--accent);
+  color: #c9a46a;
 }
 
 .bts-progress {
