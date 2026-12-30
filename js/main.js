@@ -18,13 +18,13 @@ const categories = {
     label: "Retratos",
     prefix: "portrait",
     total: 17,
-    chapter: "Retratos que revelam presença, carácter e identidade.",
+    chapter: "Presença, personalidade, luz.",
   },
   events: {
     label: "Eventos & Celebrações",
     prefix: "event",
     total: 23,
-    chapter: "Registos que preservam a atmosfera de cada instante.",
+    chapter: "Memórias contadas com sensibilidade.",
   },
   brands: {
     label: "Marcas & Campanhas",
@@ -36,12 +36,15 @@ const categories = {
     label: "Bastidores",
     prefix: "behind-scenes",
     total: 5,
-    chapter: "O processo também conta uma história.",
+    chapter: "O cuidado também vive fora do enquadramento.",
   },
 };
 
-const ALL_CHAPTER =
-  "Pessoas, marcas e momentos. Cada imagem guarda uma perspectiva e uma história.";
+const ALL_CHAPTER = { chapter: "Retratos, fotografia de marca, eventos e celebrações.", lead: "" };
+
+function chapterHTML({ chapter, lead }) {
+  return `${chapter}${lead ? `<span class="lead">${lead}</span>` : ""}`;
+}
 
 function buildItems() {
   const groups = Object.entries(categories).map(([key, config]) =>
@@ -346,7 +349,7 @@ function setFilter(key) {
     () => {
       gallery.innerHTML = "";
       appendShots(0, visible);
-      workChapter.textContent = key === "all" ? ALL_CHAPTER : categories[key].chapter;
+      workChapter.innerHTML = chapterHTML(key === "all" ? ALL_CHAPTER : categories[key]);
       gallery.classList.remove("is-changing");
       workChapter.classList.remove("is-changing");
     },
@@ -530,19 +533,6 @@ if (finePointer && !reduceMotion) {
   });
 }
 
-const localTime = $("#local-time");
-const timeFormatter = new Intl.DateTimeFormat("pt-PT", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Africa/Luanda",
-});
-
-function updateClock() {
-  localTime.textContent = `${timeFormatter.format(new Date())} — Angola`;
-}
-
-updateClock();
-setInterval(updateClock, 30000);
 $("#year").textContent = new Date().getFullYear();
 
 /* ==========================================================
