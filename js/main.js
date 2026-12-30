@@ -46,15 +46,23 @@ function chapterHTML({ chapter, lead }) {
   return `${chapter}${lead ? `<span class="lead">${lead}</span>` : ""}`;
 }
 
+// Dimensões geradas por scripts/optimize-images.js (evita saltos de layout na galeria).
+const imageSizes = window.IMAGE_SIZES || {};
+
 function buildItems() {
   const groups = Object.entries(categories).map(([key, config]) =>
     Array.from({ length: config.total }, (_, index) => {
       const number = pad(index + 1);
+      const id = `${key}/${config.prefix}-${number}`;
+      const [width, height] = imageSizes[id] || [];
       return {
         category: key,
         label: config.label,
         number,
-        src: `assets/images/${key}/${config.prefix}-${number}.jpg`,
+        width,
+        height,
+        src: `assets/images/${id}.webp`,
+        thumb: width > 640 ? `assets/images/${id}-640.webp` : null,
         alt: `${config.label} ${number} — fotografia de Leonardo Bongue`,
       };
     }),
@@ -285,7 +293,7 @@ function createShot(item, index) {
   figure.style.transitionDelay = `${(index % 4) * 70}ms`;
 
   figure.innerHTML = `
-    <img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async">
+    <img src="${item.thumb || item.src}" ${item.thumb ? `srcset="${item.thumb} 640w, ${item.src} ${item.width}w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"` : ""} alt="${item.alt}" ${item.width ? `width="${item.width}" height="${item.height}"` : ""} loading="lazy" decoding="async">
     <figcaption><span>${item.label}</span><span>${item.number}</span></figcaption>
   `;
 

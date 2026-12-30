@@ -6,9 +6,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3efe6">
   <meta name="description"
-    content="Leonardo Bongue — Fotografia, vídeo e conteúdos visuais. Imagens com intenção. Histórias que ficam.">
+    content="Leonardo Bongue — fotógrafo e videomaker em Angola. Retratos, eventos, marcas e campanhas, com imagens com intenção e histórias que ficam.">
 
-  <title>Leonardo Bongue — Photography</title>
+  <title>Leonardo Bongue — Fotógrafo e Videomaker | Retratos, Eventos e Marcas</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Leonardo Bongue">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Partilha (WhatsApp, Instagram, LinkedIn…). Quando o domínio estiver definido, acrescenta
+       <link rel="canonical"> e <meta property="og:url"> e torna o og:image um URL absoluto (https://…). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_AO">
+  <meta property="og:site_name" content="Leonardo Bongue Photography">
+  <meta property="og:title" content="Leonardo Bongue — Fotógrafo e Videomaker">
+  <meta property="og:description" content="Retratos, eventos, marcas e bastidores. Imagens com intenção. Histórias que ficam.">
+  <meta property="og:image" content="assets/images/hero/hero-main.jpg">
+  <meta property="og:image:alt" content="Fotografia de Leonardo Bongue Photography">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Leonardo Bongue",
+    "alternateName": "António Januário Bongue",
+    "jobTitle": "Fotógrafo e Videomaker",
+    "description": "Videomaker, storymaker, social media e fotografia: retratos, eventos, marcas e campanhas.",
+    "telephone": "+244928353488",
+    "knowsAbout": ["Fotografia", "Videomaker", "Storymaker", "Social Media", "Fotografia de eventos", "Retratos"],
+    "inLanguage": "pt-AO"
+  }
+  </script>
 
   <script>
     document.documentElement.classList.add("js");
@@ -23,14 +52,12 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="preload" as="image" href="assets/images/about/about-01.jpg">
+  <link rel="preload" as="image" href="assets/images/about/about-01.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/image-data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 
@@ -61,7 +88,7 @@
       aria-controls="main-navigation">Menu</button>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <!-- 00 · HERO -->
     <section class="hero" id="inicio">
       <div class="hero-intro">
@@ -75,7 +102,7 @@
           </div>
 
           <figure class="hero-portrait">
-            <img src="assets/images/about/about-01.jpg" alt="Retrato de Leonardo Bongue" fetchpriority="high">
+            <img src="assets/images/about/about-01.webp" alt="Retrato de Leonardo Bongue" fetchpriority="high" width="534" height="800" decoding="async">
             <figcaption>António Januário Bongue “Leonardo”</figcaption>
           </figure>
 
@@ -91,28 +118,28 @@
       <ul class="hero-works" aria-label="Áreas do portfólio">
         <li>
           <a href="#trabalho" data-filter-link="portraits">
-            <span class="hero-work-img"><img src="assets/images/portraits/portrait-08.jpg" alt="Retrato profissional" loading="lazy"></span>
+            <span class="hero-work-img"><img src="assets/images/portraits/portrait-08-640.webp" alt="Retrato profissional" loading="lazy" width="640" height="926" decoding="async"></span>
             <span class="hero-work-cap">Retratos</span>
             <span class="hero-work-sub">Presença, personalidade, luz.</span>
           </a>
         </li>
         <li>
           <a href="#trabalho" data-filter-link="events">
-            <span class="hero-work-img"><img src="assets/images/events/event-03.jpg" alt="Orador em palco durante um evento"></span>
+            <span class="hero-work-img"><img src="assets/images/events/event-03-640.webp" alt="Orador em palco durante um evento" loading="lazy" width="640" height="960" decoding="async"></span>
             <span class="hero-work-cap">Eventos &amp; Celebrações</span>
             <span class="hero-work-sub">Memórias contadas com sensibilidade.</span>
           </a>
         </li>
         <li>
           <a href="#trabalho" data-filter-link="brands">
-            <span class="hero-work-img"><img src="assets/images/brands/brand-04.jpg" alt="Visita institucional de uma marca"></span>
+            <span class="hero-work-img"><img src="assets/images/brands/brand-04-640.webp" alt="Visita institucional de uma marca" loading="lazy" width="640" height="960" decoding="async"></span>
             <span class="hero-work-cap">Marcas &amp; Campanhas</span>
             <span class="hero-work-sub">Uma imagem coerente em cada ponto de contacto.</span>
           </a>
         </li>
         <li>
           <a href="#trabalho" data-filter-link="behind-scenes">
-            <span class="hero-work-img"><img src="assets/images/behind-scenes/behind-scenes-01.jpg" alt="Bastidores: preparação da iluminação"></span>
+            <span class="hero-work-img"><img src="assets/images/behind-scenes/behind-scenes-01.webp" alt="Bastidores: preparação da iluminação" loading="lazy" width="605" height="807" decoding="async"></span>
             <span class="hero-work-cap">Bastidores</span>
             <span class="hero-work-sub">O cuidado também vive fora do enquadramento.</span>
           </a>
@@ -124,7 +151,7 @@
     <section class="about section" id="sobre">
       <div class="about-media">
         <figure class="about-main" data-reveal>
-          <img src="assets/images/about/about-03.jpg" alt="Leonardo Bongue" loading="lazy" data-parallax="0.06">
+          <img src="assets/images/about/about-03.webp" alt="Leonardo Bongue" loading="lazy" data-parallax="0.06" width="467" height="700" decoding="async">
         </figure>
       </div>
 
@@ -198,7 +225,7 @@
             <span class="service-num">01</span>
             <span class="service-name">Videomaker</span>
             <span class="service-desc"><b>Vídeo pensado para aproximar.</b> Vídeos promocionais, institucionais e de eventos, do conceito à edição.</span>
-            <img class="service-thumb" src="assets/images/hero/hero-02.jpg" alt="" loading="lazy">
+            <img class="service-thumb" src="assets/images/hero/hero-02-640.webp" alt="" loading="lazy" width="640" height="529" decoding="async">
             <span class="service-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -207,7 +234,7 @@
             <span class="service-num">02</span>
             <span class="service-name">Storymaker</span>
             <span class="service-desc"><b>Presença que acontece no momento.</b> Cobertura dinâmica para stories: bastidores, eventos, lançamentos e experiências.</span>
-            <img class="service-thumb" src="assets/images/hero/hero-main.jpg" alt="" loading="lazy">
+            <img class="service-thumb" src="assets/images/hero/hero-main-640.webp" alt="" loading="lazy" width="640" height="427" decoding="async">
             <span class="service-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -216,7 +243,7 @@
             <span class="service-num">03</span>
             <span class="service-name">Social Media</span>
             <span class="service-desc"><b>Conteúdo visual com consistência.</b> Conteúdos para redes sociais, com atenção à voz da marca e à continuidade visual.</span>
-            <img class="service-thumb" src="assets/images/hero/hero-03.jpg" alt="" loading="lazy">
+            <img class="service-thumb" src="assets/images/hero/hero-03-640.webp" alt="" loading="lazy" width="640" height="463" decoding="async">
             <span class="service-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -225,17 +252,17 @@
             <span class="service-num">04</span>
             <span class="service-name">Fotografia</span>
             <span class="service-desc"><b>Pessoas, marcas e momentos.</b> Retratos, fotografia de marca, eventos e celebrações.</span>
-            <img class="service-thumb" src="assets/images/portraits/portrait-04.jpg" alt="" loading="lazy">
+            <img class="service-thumb" src="assets/images/portraits/portrait-04-640.webp" alt="" loading="lazy" width="640" height="650" decoding="async">
             <span class="service-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
       </ol>
 
       <div class="service-preview" aria-hidden="true">
-        <img src="assets/images/hero/hero-02.jpg" alt="">
-        <img src="assets/images/hero/hero-main.jpg" alt="">
-        <img src="assets/images/hero/hero-03.jpg" alt="">
-        <img src="assets/images/portraits/portrait-04.jpg" alt="">
+        <img src="assets/images/hero/hero-02-640.webp" alt="" loading="lazy" width="640" height="529" decoding="async">
+        <img src="assets/images/hero/hero-main-640.webp" alt="" loading="lazy" width="640" height="427" decoding="async">
+        <img src="assets/images/hero/hero-03-640.webp" alt="" loading="lazy" width="640" height="463" decoding="async">
+        <img src="assets/images/portraits/portrait-04-640.webp" alt="" loading="lazy" width="640" height="650" decoding="async">
       </div>
     </section>
 
@@ -260,11 +287,12 @@
           <button class="filter" type="button" data-filter="brands" aria-pressed="false">Marcas <sup></sup></button>
           <button class="filter" type="button" data-filter="behind-scenes" aria-pressed="false">Bastidores <sup></sup></button>
         </div>
-        <p class="work-count" id="work-count"></p>
+        <p class="work-count" id="work-count" role="status" aria-live="polite"></p>
       </div>
 
       <div class="gallery" id="gallery">
         <!-- Fotografias inseridas pelo JavaScript -->
+        <noscript><p class="noscript-note">Ativa o JavaScript para ver o portfólio, ou <a href="https://wa.me/244955002672">fala comigo pelo WhatsApp</a>.</p></noscript>
       </div>
 
       <div class="work-more">
@@ -286,23 +314,23 @@
           </div>
 
           <figure class="bts-item">
-            <img src="assets/images/behind-scenes/behind-scenes-01.jpg" alt="Bastidores: preparação da iluminação" loading="lazy">
+            <img src="assets/images/behind-scenes/behind-scenes-01.webp" alt="Bastidores: preparação da iluminação" loading="lazy" width="605" height="807" decoding="async">
             <figcaption>Bastidores <span>01</span></figcaption>
           </figure>
           <figure class="bts-item is-tall">
-            <img src="assets/images/behind-scenes/behind-scenes-03.jpg" alt="Bastidores: montagem do set" loading="lazy">
+            <img src="assets/images/behind-scenes/behind-scenes-03.webp" alt="Bastidores: montagem do set" loading="lazy" width="605" height="807" decoding="async">
             <figcaption>Bastidores <span>02</span></figcaption>
           </figure>
           <figure class="bts-item">
-            <img src="assets/images/behind-scenes/behind-scenes-05.jpg" alt="Bastidores: ajuste da luz" loading="lazy">
+            <img src="assets/images/behind-scenes/behind-scenes-05.webp" alt="Bastidores: ajuste da luz" loading="lazy" width="605" height="807" decoding="async">
             <figcaption>Bastidores <span>03</span></figcaption>
           </figure>
           <figure class="bts-item">
-            <img src="assets/images/behind-scenes/behind-scenes-02.jpg" alt="Bastidores: revisão do material" loading="lazy">
+            <img src="assets/images/behind-scenes/behind-scenes-02.webp" alt="Bastidores: revisão do material" loading="lazy" width="605" height="807" decoding="async">
             <figcaption>Bastidores <span>04</span></figcaption>
           </figure>
           <figure class="bts-item is-wide">
-            <img src="assets/images/behind-scenes/behind-scenes-04.jpg" alt="Bastidores: edição de vídeo" loading="lazy">
+            <img src="assets/images/behind-scenes/behind-scenes-04.webp" alt="Bastidores: edição de vídeo" loading="lazy" width="908" height="1210" decoding="async">
             <figcaption>Bastidores <span>05</span></figcaption>
           </figure>
         </div>
@@ -380,7 +408,7 @@
 
         <div class="contact-actions">
           <a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer" class="pill pill-accent">
-            Falar pelo WhatsApp <span aria-hidden="true">↗</span>
+            Falar pelo WhatsApp <span aria-hidden="true">↗</span><span class="sr-only"> (abre num novo separador)</span>
           </a>
           <a href="tel:+244928353488" class="pill">Ligar <span aria-hidden="true">↗</span></a>
         </div>
@@ -397,7 +425,7 @@
         </div>
         <div>
           <dt>WhatsApp</dt>
-          <dd><a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer">955 002 672</a></dd>
+          <dd><a href="https://wa.me/244955002672" target="_blank" rel="noopener noreferrer">955 002 672<span class="sr-only"> (WhatsApp, abre num novo separador)</span></a></dd>
         </div>
       </dl>
     </section>
