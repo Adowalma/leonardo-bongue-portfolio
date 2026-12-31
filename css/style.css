@@ -298,6 +298,47 @@ main:focus {
   transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
 }
 
+/* Ícones (SVG inline, iguais em todos os dispositivos) */
+.icon {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bts-hint .icon {
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-left: 0.4em;
+}
+
+.service-arrow .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.lightbox-nav .icon {
+  width: 20px;
+  height: 20px;
+  margin: auto;
+}
+
+.lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lightbox-close .icon {
+  width: 14px;
+  height: 14px;
+}
+
 .pill span {
   display: inline-block;
   transition: transform 0.4s var(--ease);
@@ -489,7 +530,8 @@ main:focus {
   color: var(--text);
 }
 
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
   display: grid;
   place-items: center;
   width: 40px;
@@ -501,15 +543,28 @@ main:focus {
   transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover {
   background: var(--text);
   color: var(--bg);
   border-color: var(--text);
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.menu-toggle svg {
   grid-area: 1 / 1;
   transition: transform 0.5s var(--ease), opacity 0.3s;
+}
+
+.menu-toggle .icon-close,
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  opacity: 1;
+  transform: none;
 }
 
 /* Claro: mostra a lua (passa a escuro). Escuro: mostra o sol (passa a claro). */
@@ -547,11 +602,6 @@ main:focus {
 
 .menu-toggle {
   display: none;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 10px 0;
 }
 
 /* ==========================================================
@@ -1737,7 +1787,7 @@ main:focus {
   }
 
   .menu-toggle {
-    display: block;
+    display: grid;
   }
 
   .main-nav {

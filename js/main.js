@@ -593,7 +593,6 @@ function setMenu(open) {
   mainNav.classList.toggle("is-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Fechar navegação" : "Abrir navegação");
-  menuToggle.textContent = open ? "Fechar" : "Menu";
 }
 
 menuToggle.addEventListener("click", () =>
