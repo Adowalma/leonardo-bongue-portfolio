@@ -257,6 +257,7 @@ const filterIndicator = $(".filter-indicator");
 const loadMore = $("#load-more");
 const workMore = $(".work-more");
 const workCount = $("#work-count");
+const workCountEnd = $(".work-count-end"); // mesma contagem, junto ao "Ver mais" (telemóvel)
 const workChapter = $("#work-chapter");
 
 const INITIAL = 12;
@@ -326,6 +327,7 @@ function appendShots(from, to) {
 function updateCount() {
   const shown = Math.min(visible, filtered.length);
   workCount.textContent = `${pad(shown)} / ${pad(filtered.length)} trabalhos`;
+  workCountEnd.textContent = workCount.textContent;
   workMore.hidden = visible >= filtered.length;
 }
 

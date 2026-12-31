@@ -1310,6 +1310,10 @@ main:focus {
   margin-top: 48px;
 }
 
+.work-count-end {
+  display: none;
+}
+
 .work-more[hidden] {
   display: none;
 }
@@ -1964,7 +1968,23 @@ main:focus {
     border-bottom: 1px solid var(--line);
   }
 
-  /* O total já aparece em "Todos"; o contador fica só para leitores de ecrã */
+  /* No telemóvel o contador aparece junto ao "Ver mais" */
+  .work-more {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .work-count-end {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* O do topo sai da barra, mas continua a ser anunciado pelos leitores de ecrã */
   .work-toolbar .work-count {
     position: absolute;
     width: 1px;
