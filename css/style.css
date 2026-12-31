@@ -536,18 +536,38 @@ main:focus {
   place-items: center;
   width: 40px;
   height: 40px;
-  margin-left: 8px;
+  margin-left: 4px;
+  margin-right: -9px; /* compensa a folga do ícone para alinhar com a margem da página */
+  color: var(--text);
+  transition: color 0.3s var(--ease);
+}
+
+.menu-toggle:hover {
+  color: var(--accent);
+}
+
+/* O botão de tema fica dentro de um círculo; o do menu é só ícone */
+.theme-toggle {
+  margin-right: 0;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  color: var(--text);
   transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
-.theme-toggle:hover,
-.menu-toggle:hover {
+.theme-toggle:hover {
   background: var(--text);
   color: var(--bg);
   border-color: var(--text);
+}
+
+.theme-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.menu-toggle .icon {
+  width: 22px;
+  height: 22px;
 }
 
 .theme-toggle svg,
@@ -1788,8 +1808,9 @@ main:focus {
 
   .menu-toggle {
     display: grid;
-    margin-left: -12px;
+    margin-left: -16px;
   }
+
 
   .main-nav {
     position: fixed;
