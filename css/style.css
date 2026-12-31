@@ -1952,10 +1952,27 @@ main:focus {
     align-items: flex-start;
   }
 
+  /* Barra sólida de filtros, encostada ao menu: as fotografias passam por trás */
   .work-toolbar {
+    top: var(--header-h);
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 0;
+    margin-inline: calc(-1 * var(--pad));
+    padding: 10px var(--pad);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* O total já aparece em "Todos"; o contador fica só para leitores de ecrã */
+  .work-toolbar .work-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
   }
 
   .work-count {
