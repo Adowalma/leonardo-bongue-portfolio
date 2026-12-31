@@ -394,21 +394,21 @@ main:focus {
   margin-bottom: -0.16em;
 }
 
-.line > span {
+.line>span {
   display: block;
 }
 
-.js .line > span {
+.js .line>span {
   transform: translateY(110%);
   transition: transform 1.2s var(--ease);
 }
 
-.js .is-in .line > span,
-.js .line.is-in > span {
+.js .is-in .line>span,
+.js .line.is-in>span {
   transform: none;
 }
 
-.js .is-in .line:nth-child(2) > span {
+.js .is-in .line:nth-child(2)>span {
   transition-delay: 0.1s;
 }
 
@@ -537,7 +537,8 @@ main:focus {
   width: 40px;
   height: 40px;
   margin-left: 4px;
-  margin-right: -9px; /* compensa a folga do ícone para alinhar com a margem da página */
+  margin-right: -9px;
+  /* compensa a folga do ícone para alinhar com a margem da página */
   color: var(--text);
   transition: color 0.3s var(--ease);
 }
@@ -777,18 +778,20 @@ main:focus {
 }
 
 /* Entrada única e discreta */
-.js .hero > * {
+.js .hero>* {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
 }
 
-.js .hero.is-in > * {
+.js .hero.is-in>* {
   opacity: 1;
   transform: none;
 }
 
-.js .hero.is-in > :nth-child(2) { transition-delay: 0.08s; }
+.js .hero.is-in> :nth-child(2) {
+  transition-delay: 0.08s;
+}
 
 
 /* ==========================================================
@@ -939,14 +942,22 @@ main:focus {
   gap: 10px;
 }
 
-.approach-grid article + article {
+.approach-grid article+article {
   padding-left: 32px;
   border-left: 1px solid var(--line);
 }
 
-.approach-grid article:nth-child(2) { --delay: 0.1s; }
-.approach-grid article:nth-child(3) { --delay: 0.2s; }
-.approach-grid article:nth-child(4) { --delay: 0.3s; }
+.approach-grid article:nth-child(2) {
+  --delay: 0.1s;
+}
+
+.approach-grid article:nth-child(3) {
+  --delay: 0.2s;
+}
+
+.approach-grid article:nth-child(4) {
+  --delay: 0.3s;
+}
 
 .approach-grid span {
   font-size: 11px;
@@ -1345,7 +1356,7 @@ main:focus {
   margin-bottom: 28px;
 }
 
-.bts-intro > p:not(.section-label) {
+.bts-intro>p:not(.section-label) {
   max-width: 400px;
   color: var(--muted);
 }
@@ -1897,7 +1908,7 @@ main:focus {
   }
 
   .approach-grid article,
-  .approach-grid article + article {
+  .approach-grid article+article {
     padding: 28px 0;
     border-left: 0;
     border-bottom: 1px solid var(--line);
@@ -2115,3 +2126,4 @@ main:focus {
   .bts-progress {
     display: none;
   }
+}
