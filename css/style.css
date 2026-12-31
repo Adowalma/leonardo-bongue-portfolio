@@ -2038,9 +2038,23 @@ main:focus {
     align-items: flex-start;
   }
 
+  /* Instagram numa linha; contacto e WhatsApp na seguinte (um por linha se não couberem) */
   .contact-details {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     row-gap: 36px;
+  }
+
+  .contact-details > div {
+    flex: 1 0 140px;
+  }
+
+  .contact-details > div:first-child {
+    flex-basis: 100%;
+  }
+
+  .contact-details dd {
+    white-space: nowrap;
   }
 
   .footer-row {
